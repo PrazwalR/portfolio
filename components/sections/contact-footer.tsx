@@ -1,37 +1,40 @@
-import { ArrowUp, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowUp, Github, Mail } from "lucide-react";
 
 import { site } from "@/content/site";
-import { Button, Container, SectionHeading } from "@/components/ui";
+import { Button, Container, SectionLabel } from "@/components/ui";
 import { CopyButton } from "@/components/ui/copy-button";
-import { XLogo } from "@/components/ui/x-logo";
 import { Reveal } from "@/components/motion/reveal";
+
+const textLinks = [
+  { label: "X", href: site.socials.x },
+  { label: "LinkedIn", href: site.socials.linkedin },
+].filter((l) => Boolean(l.href));
 
 export function ContactFooter() {
   return (
     <footer
       id="contact"
       aria-labelledby="contact-title"
-      className="relative overflow-hidden border-t border-border/60 pt-section"
+      className="relative border-t border-border bg-card"
     >
-      {/* accent glow pooled behind the call to action */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-40 left-1/2 -z-10 h-80 w-[48rem] -translate-x-1/2 rounded-full bg-accent/[0.07] blur-3xl"
-      />
-      <Container>
-        <Reveal>
-          <SectionHeading
-            index="07"
-            eyebrow="Contact"
-            titleId="contact-title"
-            title="Let's build something."
-            description="Open to roles, collaborations, and interesting problems at the systems layer. The fastest way to reach me is email."
-          />
+      <Container className="pt-section">
+        <Reveal className="flex flex-col gap-6">
+          <SectionLabel index="07">Contact</SectionLabel>
+          <h2
+            id="contact-title"
+            className="text-balance font-serif text-[clamp(3rem,7vw,6rem)] font-normal leading-[0.98] tracking-[-0.015em]"
+          >
+            Let&apos;s build <em className="text-accent">something.</em>
+          </h2>
+          <p className="max-w-xl text-pretty text-[1.0625rem] leading-relaxed text-muted-foreground">
+            Open to roles, collaborations, and interesting problems at the
+            systems layer. The fastest way to reach me is email.
+          </p>
         </Reveal>
 
         <Reveal delay={0.05}>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Button asChild size="lg">
+          <div className="mt-10 flex flex-wrap items-center gap-3">
+            <Button asChild size="lg" className="min-h-12 font-mono text-sm font-bold">
               <a
                 href={`mailto:${site.email.primary}`}
                 data-magnetic
@@ -45,63 +48,63 @@ export function ContactFooter() {
               </a>
             </Button>
             <CopyButton value={site.email.primary} label="email address" />
-            <Button asChild size="lg" variant="outline">
+            <Button asChild size="lg" variant="outline" className="min-h-12">
               <a href={site.socials.github} target="_blank" rel="noopener noreferrer">
                 <Github />
                 GitHub
               </a>
             </Button>
-            <Button asChild size="lg" variant="ghost">
-              <a href={site.socials.x} target="_blank" rel="noopener noreferrer">
-                <XLogo />X
-              </a>
-            </Button>
-            {site.socials.linkedin ? (
-              <Button asChild size="lg" variant="ghost">
+            <div className="flex items-center gap-6 px-2">
+              {textLinks.map((l) => (
                 <a
-                  href={site.socials.linkedin}
+                  key={l.label}
+                  href={l.href}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-cursor="link"
+                  className="group inline-flex items-center gap-1.5 font-mono text-[13px] text-foreground underline-offset-4 transition-colors hover:text-accent hover:underline"
                 >
-                  <Linkedin />
-                  LinkedIn
+                  {l.label}
+                  <span
+                    aria-hidden
+                    className="transition-transform duration-base ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  >
+                    ↗
+                  </span>
                 </a>
-              </Button>
-            ) : null}
+              ))}
+            </div>
           </div>
-
-          <p className="mt-6 font-mono text-sm text-muted-foreground">
-            Also:{" "}
-            <a
-              href={`mailto:${site.email.secondary}`}
-              className="text-muted-foreground underline-offset-4 transition-colors hover:text-accent hover:underline"
-            >
-              {site.email.secondary}
-            </a>
-          </p>
         </Reveal>
 
-        <div className="mt-20 flex flex-col-reverse gap-3 border-t border-border/60 pt-6 font-mono text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <span>
-            © {new Date().getFullYear()} {site.name} · {site.location}
+        <div className="mt-20 flex flex-col gap-4 border-t border-border py-7 font-mono text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+          <span className="text-sm font-bold text-foreground">
+            <span className="text-accent">{"//"}</span> {site.name}
           </span>
-          <a
-            href="#top"
-            data-cursor="link"
-            className="group inline-flex items-center gap-1.5 transition-colors hover:text-accent"
-          >
-            Back to top
-            <ArrowUp className="size-3.5 transition-transform duration-base ease-out group-hover:-translate-y-0.5" />
-          </a>
+          <span className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <span>
+              Also:{" "}
+              <a
+                href={`mailto:${site.email.secondary}`}
+                className="break-all underline-offset-4 transition-colors hover:text-accent hover:underline"
+              >
+                {site.email.secondary}
+              </a>
+            </span>
+            <span>
+              © {new Date().getFullYear()} · {site.location}
+            </span>
+            <a
+              href="#top"
+              data-cursor="link"
+              className="group inline-flex items-center gap-1.5 transition-colors hover:text-accent"
+            >
+              Top
+              <ArrowUp className="size-3.5 transition-transform duration-base ease-out group-hover:-translate-y-0.5" />
+            </a>
+          </span>
         </div>
       </Container>
-
-      {/* oversized wordmark that dissolves into the bottom edge of the page */}
-      <div aria-hidden className="pointer-events-none mt-8 select-none overflow-hidden">
-        <p className="whitespace-nowrap bg-gradient-to-b from-foreground/[0.11] via-foreground/[0.04] to-transparent bg-clip-text pb-[0.04em] text-center text-[clamp(3.5rem,17vw,17rem)] font-semibold leading-[0.82] tracking-tighter text-transparent">
-          {site.name}
-        </p>
-      </div>
     </footer>
   );
 }

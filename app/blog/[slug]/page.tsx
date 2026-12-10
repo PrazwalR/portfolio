@@ -115,7 +115,7 @@ export default async function BlogPostPage({
               ) : null}
             </div>
 
-            <h1 className="mt-4 text-balance text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+            <h1 className="mt-5 text-balance font-serif text-[clamp(2.5rem,5.5vw,4rem)] font-normal leading-[1.04] tracking-[-0.01em]">
               {post.title}
             </h1>
 
@@ -126,18 +126,18 @@ export default async function BlogPostPage({
             {previousPost || nextPost ? (
               <nav
                 aria-label="More posts"
-                className="mt-14 grid gap-4 border-t border-border/60 pt-8 sm:grid-cols-2"
+                className="mt-14 grid gap-4 border-t border-border pt-8 sm:grid-cols-2"
               >
                 {previousPost ? (
                   <Link
                     href={`/blog/${previousPost.slug}`}
-                    className="group flex flex-col gap-1 rounded-lg border border-border p-4 transition-colors hover:border-accent/40"
+                    className="group flex flex-col gap-1.5 rounded border border-border p-4 transition-colors hover:border-accent/60"
                   >
                     <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
                       <ArrowLeft className="size-3.5" />
                       Previous
                     </span>
-                    <span className="text-sm font-medium text-foreground transition-colors group-hover:text-accent">
+                    <span className="font-serif text-xl leading-tight text-foreground transition-colors group-hover:text-accent">
                       {previousPost.title}
                     </span>
                   </Link>
@@ -147,13 +147,13 @@ export default async function BlogPostPage({
                 {nextPost ? (
                   <Link
                     href={`/blog/${nextPost.slug}`}
-                    className="group flex flex-col items-end gap-1 rounded-lg border border-border p-4 text-right transition-colors hover:border-accent/40 sm:col-start-2"
+                    className="group flex flex-col items-end gap-1.5 rounded border border-border p-4 text-right transition-colors hover:border-accent/60 sm:col-start-2"
                   >
                     <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
                       Next
                       <ArrowLeft className="size-3.5 rotate-180" />
                     </span>
-                    <span className="text-sm font-medium text-foreground transition-colors group-hover:text-accent">
+                    <span className="font-serif text-xl leading-tight text-foreground transition-colors group-hover:text-accent">
                       {nextPost.title}
                     </span>
                   </Link>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Plate P.03 · Apiforge</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0b0c0f}
+a{color:#e7ebef}a:hover{color:#35b7f3}
+</style>
+</helmet>
+<div style="position: relative; width: 1200px; height: 630px; overflow: hidden; background-color: #0b0c0f; background-image: linear-gradient(to right, rgba(143,156,174,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(143,156,174,0.05) 1px, transparent 1px); background-size: 40px 40px; color: #e7ebef; font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif">
+<svg aria-hidden="true" width="1200" height="630" viewBox="0 0 1200 630" style="position: absolute; left: 0px; top: 0px; width: 1200px; height: 630px; pointer-events: none"><path d="M24 40V24H40M1160 24H1176V40M1176 590V606H1160M40 606H24V590" fill="none" stroke="#35b7f3" stroke-width="1.5"></path></svg>
+<svg role="img" aria-label="Execute runs the steps in order, top to bottom" width="8" height="280" viewBox="0 0 8 280" preserveAspectRatio="none" style="position: absolute; left: 664px; top: 190px; width: 8px; height: 280px; overflow: visible; fill: none; stroke: #35b7f3; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#35b7f3" stroke="none" style="stroke: none; fill: #35b7f3; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 276" marker-end="url(#dc-arrow-head-filled-1)"></path></svg>
+<svg role="img" aria-label="On failure, rollback runs over the completed steps in reverse, bottom to top" width="8" height="280" viewBox="0 0 8 280" preserveAspectRatio="none" style="position: absolute; left: 968px; top: 190px; width: 8px; height: 280px; overflow: visible; fill: none; stroke: #f2a54a; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 6 5"><defs><marker id="dc-arrow-head-filled-2" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#f2a54a" stroke="none" style="stroke: none; fill: #f2a54a; fill: context-stroke"/></marker></defs><path d="M 4 280 L 4 4" marker-end="url(#dc-arrow-head-filled-2)"></path></svg>
+<div style="position: absolute; left: 700px; top: 170px; width: 240px; height: 40px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: flex-start; text-align: left; background: #0b0c0f; border: 1px solid #2e333d; border-radius: 2px; color: #e7ebef; font-family: 'Space Mono', ui-monospace, monospace; font-size: 14px; line-height: 20px">git-preflight</div>
+<div style="position: absolute; left: 700px; top: 226px; width: 240px; height: 40px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: flex-start; text-align: left; background: #0b0c0f; border: 1px solid #2e333d; border-radius: 2px; color: #e7ebef; font-family: 'Space Mono', ui-monospace, monospace; font-size: 14px; line-height: 20px">version-bump</div>
+<div style="position: absolute; left: 700px; top: 282px; width: 240px; height: 40px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: flex-start; text-align: left; background: #0b0c0f; border: 1px solid #2e333d; border-radius: 2px; color: #e7ebef; font-family: 'Space Mono', ui-monospace, monospace; font-size: 14px; line-height: 20px">docker-build</div>
+<div style="position: absolute; left: 700px; top: 338px; width: 240px; height: 40px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: flex-start; text-align: left; background: #0b0c0f; border: 1px solid #2e333d; border-radius: 2px; color: #e7ebef; font-family: 'Space Mono', ui-monospace, monospace; font-size: 14px; line-height: 20px">k8s-update</div>
+<div style="position: absolute; left: 700px; top: 394px; width: 240px; height: 40px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: flex-start; text-align: left; background: #0b0c0f; border: 1px solid #2e333d; border-radius: 2px; color: #e7ebef; font-family: 'Space Mono', ui-monospace, monospace; font-size: 14px; line-height: 20px">k8s-rollout</div>
+<div style="position: absolute; left: 700px; top: 450px; width: 240px; height: 40px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: flex-start; text-align: left; background: #0b0c0f; border: 1.5px solid #f2a54a; border-radius: 2px; color: #f2a54a; font-family: 'Space Mono', ui-monospace, monospace; font-size: 14px; line-height: 20px">health checks  ✕</div>
+<div style="position: absolute; left: 520px; top: 124px; width: 616px; font-family: 'Space Mono', ui-monospace, monospace; font-size: 14px; color: #c2cad5; line-height: 22px">validate() runs on every step before anything mutates</div>
+<div style="position: absolute; left: 560px; top: 180px; width: 92px; font-family: 'Space Mono', ui-monospace, monospace; font-size: 13px; color: #35b7f3; text-align: right; line-height: 18px">execute()</div>
+<div style="position: absolute; left: 988px; top: 296px; width: 148px; font-family: 'Space Mono', ui-monospace, monospace; font-size: 13px; color: #f2a54a; line-height: 18px; white-space: pre-line">rollback()
+in reverse</div>
+<div style="position: absolute; left: 988px; top: 346px; width: 148px; font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif; font-size: 13px; line-height: 18px; color: #8f9cae">Pushed history is never rewritten.</div>
+<div style="position: absolute; left: 700px; top: 508px; width: 436px; font-family: 'Space Mono', ui-monospace, monospace; font-size: 12px; color: #e7ebef; line-height: 18px">trait Step { validate · execute · dry_run · rollback }</div>
+<div style="position: absolute; left: 64px; top: 44px; width: 560px; font-family: 'Space Mono', ui-monospace, monospace; font-size: 13px; color: #8f9cae; letter-spacing: 0.14em"><span style="color: #35b7f3">//</span> PRAZWAL.XYZ · FIELD NOTES</div>
+<div style="position: absolute; left: 736px; top: 44px; width: 400px; font-family: 'Space Mono', ui-monospace, monospace; font-size: 13px; color: #8f9cae; letter-spacing: 0.14em; text-align: right">P.03 · 2026</div>
+<div style="position: absolute; left: 64px; top: 80px; width: 1072px; height: 1px; background: #21242c"></div>
+<h1 style="position: absolute; left: 64px; top: 124px; width: 440px; margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 112px; line-height: 112px; letter-spacing: -0.01em; color: #e7ebef">Apiforge</h1>
+<div style="position: absolute; left: 64px; top: 262px; width: 400px; font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif; font-size: 22px; line-height: 30px; color: #8f9cae">Production-grade API release CLI</div>
+<div style="position: absolute; left: 64px; top: 346px; width: 400px; font-family: 'Space Mono', ui-monospace, monospace; font-size: 14px; color: #e7ebef; line-height: 22px">Automatic rollback, dry-run<br>and audit logging.</div>
+<div style="position: absolute; left: 64px; top: 500px; width: 420px; font-family: 'Space Mono', ui-monospace, monospace; font-size: 12px; color: #8f9cae; letter-spacing: 0.1em; line-height: 18px">RUST · CLI · DOCKER · KUBERNETES · AWS ECR</div>
+<div style="position: absolute; left: 64px; top: 530px; width: 420px; font-family: 'Space Mono', ui-monospace, monospace; font-size: 13px; color: #35b7f3; line-height: 20px">crates.io · apiforge</div>
+<div style="position: absolute; left: 520px; top: 548px; width: 616px; font-family: 'Space Mono', ui-monospace, monospace; font-size: 12px; color: #8f9cae; line-height: 18px">Fig. 3 · Fail fast before mutation; unwind in reverse after it.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":630}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -15,5 +15,5 @@ export {
 export { Badge, badgeVariants, type BadgeProps } from "./badge";
 export { Container } from "./container";
 export { HomeLink } from "./home-link";
-export { SectionHeading } from "./section-heading";
+export { SectionHeading, SectionLabel } from "./section-heading";
 export { Separator } from "./separator";

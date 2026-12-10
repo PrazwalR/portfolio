@@ -10,7 +10,7 @@ import remarkGfm from "remark-gfm";
 const components: Components = {
   h2: ({ node, ...props }) => (
     <h2
-      className="mt-12 mb-4 scroll-mt-24 text-2xl font-semibold tracking-tight text-foreground"
+      className="mt-14 mb-4 scroll-mt-24 font-serif text-[2rem] font-normal leading-tight text-foreground"
       {...props}
     />
   ),
@@ -49,7 +49,7 @@ const components: Components = {
   hr: () => <hr className="my-10 border-border" />,
   code: ({ node, ...props }) => (
     <code
-      className="rounded bg-card px-1.5 py-0.5 font-mono text-[0.85em] text-foreground"
+      className="rounded-sm border border-border bg-card px-1.5 py-0.5 font-mono text-[0.85em] text-foreground"
       {...props}
     />
   ),

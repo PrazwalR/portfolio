@@ -8,7 +8,8 @@ import { Menu, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { nav, site } from "@/content/site";
-import { Button, Container, HomeLink } from "@/components/ui";
+import { Container, HomeLink } from "@/components/ui";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 /**
  * Nav items are homepage section anchors ("#work"). Prefix with "/" so they
@@ -21,9 +22,9 @@ function sectionHref(href: string) {
 }
 
 /**
- * Sticky top nav. Solid/blur on scroll; collapses to a toggle panel on mobile.
- * On the homepage it also tracks which section is in view and slides a pill
- * under that nav link (scroll-spy).
+ * Sticky top nav, ruled at the bottom like the rest of the page. Collapses to
+ * a panel on mobile. On the homepage it tracks which section is in view and
+ * slides a 1px signal-blue rule under that link (scroll-spy).
  */
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
@@ -67,15 +68,15 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-base ease-out",
+        "fixed inset-x-0 top-0 z-50 border-b border-border transition-colors duration-base ease-out",
         scrolled || open
-          ? "border-border bg-background/80 backdrop-blur-md"
-          : "border-transparent"
+          ? "bg-background/85 backdrop-blur-md"
+          : "bg-background/60 backdrop-blur-sm"
       )}
     >
       <Container className="flex h-16 items-center justify-between gap-4">
         <HomeLink
-          className="rounded-sm font-mono text-sm font-semibold tracking-tight text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="shrink-0 rounded-sm font-mono text-sm font-bold tracking-tight text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           onClick={() => setOpen(false)}
         >
           <span className="text-accent">{"//"}</span> {site.name}
@@ -83,7 +84,7 @@ export function SiteHeader() {
 
         <nav
           aria-label="Primary"
-          className="hidden items-center gap-1 md:flex"
+          className="hidden items-center md:flex"
         >
           {nav.map((item) => {
             const isActive = active === item.href.slice(1);
@@ -93,7 +94,7 @@ export function SiteHeader() {
                 href={sectionHref(item.href)}
                 aria-current={isActive ? "true" : undefined}
                 className={cn(
-                  "relative isolate rounded-full px-3 py-1.5 text-sm transition-colors duration-fast hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                  "relative px-3 py-2 text-sm transition-colors duration-fast hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:px-3.5",
                   isActive ? "text-foreground" : "text-muted-foreground"
                 )}
               >
@@ -101,7 +102,7 @@ export function SiteHeader() {
                   <motion.span
                     layoutId="nav-active"
                     aria-hidden
-                    className="absolute inset-0 -z-10 rounded-full border border-accent/25 bg-accent/10"
+                    className="absolute inset-x-3 -bottom-px h-px bg-accent lg:inset-x-3.5"
                     transition={
                       reduce
                         ? { duration: 0 }
@@ -115,23 +116,26 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="hidden md:block">
-          <Button asChild size="sm" variant="outline">
-            <a href={site.resumeUrl} target="_blank" rel="noopener noreferrer">
-              Résumé
-            </a>
-          </Button>
-        </div>
-
-        <button
-          type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-md text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background md:hidden"
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <a
+            href={site.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden h-9 items-center rounded border border-rule px-3.5 font-mono text-[13px] text-foreground transition-colors duration-fast hover:border-accent hover:text-accent md:inline-flex"
+          >
+            Résumé
+          </a>
+          <button
+            type="button"
+            className="inline-flex size-9 items-center justify-center rounded text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background md:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
         >
-          {open ? <X className="size-5" /> : <Menu className="size-5" />}
-        </button>
+            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
+        </div>
       </Container>
 
       {open ? (
@@ -142,7 +146,7 @@ export function SiteHeader() {
           >
             <HomeLink
               onClick={() => setOpen(false)}
-              className="rounded-md px-2 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+              className="rounded px-2 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
             >
               Home
             </HomeLink>
@@ -151,16 +155,19 @@ export function SiteHeader() {
                 key={item.href}
                 href={sectionHref(item.href)}
                 onClick={() => setOpen(false)}
-                className="rounded-md px-2 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+                className="rounded px-2 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
               >
                 {item.label}
               </Link>
             ))}
-            <Button asChild size="sm" variant="outline" className="mt-2 w-full">
-              <a href={site.resumeUrl} target="_blank" rel="noopener noreferrer">
-                Résumé
-              </a>
-            </Button>
+            <a
+              href={site.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 inline-flex h-11 items-center justify-center rounded border border-rule font-mono text-[13px] text-foreground transition-colors hover:border-accent hover:text-accent"
+            >
+              Résumé
+            </a>
           </nav>
         </Container>
       ) : null}

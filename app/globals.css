@@ -4,48 +4,59 @@
 
 /*
   ============================================================================
-  DESIGN TOKENS — SINGLE SOURCE OF TRUTH
+  DESIGN TOKENS — SINGLE SOURCE OF TRUTH  ·  "Field Notes" direction
   ============================================================================
   Every color, space, radius, shadow, font-size, and motion value lives here
   as a CSS custom property and is mirrored into `tailwind.config.ts`. Components
-  must read tokens (via Tailwind utilities that resolve to these vars) and never
-  hard-code raw values. The site is dark-only, so tokens live on :root.
+  read tokens (via Tailwind utilities that resolve to these vars) and never
+  hard-code raw values.
 
-  To re-skin the accent: change the three --accent / --ring / --primary lines
-  below to one of the documented presets. Everything (buttons, rings, glows,
-  links) follows automatically.
-  ----------------------------------------------------------------------------
-  ACCENT PRESETS (HSL, space-separated):
-    default cool-blue   199 89% 58%
-    ice                 199 95% 74%
-    cyan                187 92% 53%
-    steel / indigo      239 84% 67%
+  Two themes share one set of names:
+    :root / .dark  night  (the designed default)
+    .light         day    (warm "paper" ground, same grammar)
+  The theme class is set on <html> by the inline script in app/layout.tsx
+  before first paint, and flipped by <ThemeToggle />.
+
+  One rule for colour: signal blue (--accent) marks the system. Amber
+  (--adversary) marks only what the system has to survive: arbitrage,
+  sandwiches, a failed step, a liquidation. Amber never decorates.
   ============================================================================
 */
 
-:root {
+:root,
+.dark {
   color-scheme: dark;
 
   /* ---- Color (HSL triplets → consumed as hsl(var(--token))) ---- */
-  --background: 222 16% 5%;
-  --foreground: 210 20% 92%;
+  --background: 222 16% 5%; /* #0B0C0F ground */
+  --foreground: 210 20% 92%; /* #E7EBEF ink */
 
-  --card: 222 16% 7%;
+  --card: 222 16% 7%; /* #0F1115 surface */
   --card-foreground: 210 20% 92%;
 
   --popover: 222 16% 6%;
   --popover-foreground: 210 20% 92%;
 
-  --muted: 220 14% 12%;
-  --muted-foreground: 215 16% 62%;
+  --muted: 220 14% 12%; /* #1A1D23 raised */
+  --muted-foreground: 215 16% 62%; /* #8F9CAE ink, quiet */
 
-  --border: 220 14% 15%;
+  --border: 220 14% 15%; /* #21242C rule */
   --input: 220 14% 16%;
+  --rule-strong: 220 14% 21%; /* #2E333D chip + outline-button borders */
+  --ink-3: 216 12% 55%; /* #7D8899 small labels, 4.5:1 on ground */
+  --ink-soft: 215 18% 80%; /* #C2CAD5 chip text, formulas */
 
-  /* electric accent (cool blue) — drives ring, links, glow, primary */
-  --accent: 199 89% 58%;
+  /* signal blue: the system */
+  --accent: 199 89% 58%; /* #35B7F3 */
   --accent-foreground: 222 47% 6%;
   --ring: 199 89% 58%;
+
+  /* amber: the adversary. Failure paths and adversarial input only. */
+  --adversary: 33 87% 62%; /* #F2A54A */
+  --adversary-foreground: 222 47% 6%;
+
+  /* status dot ("open to roles") */
+  --live: 160 64% 52%;
 
   /* shadcn aliases mapped onto the system above */
   --primary: 199 89% 58%;
@@ -55,13 +66,81 @@
   --destructive: 0 72% 51%;
   --destructive-foreground: 210 20% 98%;
 
-  /* ---- Radii ---- */
-  --radius: 0.75rem;
-  --radius-sm: 0.375rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
-  --radius-xl: 1rem;
-  --radius-2xl: 1.5rem;
+  /* ---- Shadows (incl. accent glow) ---- */
+  --shadow-sm: 0 1px 2px 0 hsl(222 40% 2% / 0.4);
+  --shadow-md: 0 4px 16px -2px hsl(222 40% 2% / 0.5);
+  --shadow-lg: 0 16px 48px -8px hsl(222 40% 2% / 0.6);
+  --shadow-glow: 0 0 0 1px hsl(var(--accent) / 0.25),
+    0 8px 40px -8px hsl(var(--accent) / 0.35);
+
+  /* blueprint grid line strength + top wash */
+  --grid-line: 215 16% 62% / 0.05;
+  --wash: 0.06;
+  /* photos sit a touch darker on the night ground */
+  --photo-filter: grayscale(1) contrast(1.08) brightness(0.92);
+  /* cursor light: adds light on dark */
+  --cursor-blend: screen;
+  --cursor-alpha: 0.7;
+}
+
+.light {
+  color-scheme: light;
+
+  --background: 40 23% 96%; /* #F7F6F2 paper */
+  --foreground: 222 24% 11%; /* #151923 ink */
+
+  --card: 40 33% 98.5%; /* #FCFCFA */
+  --card-foreground: 222 24% 11%;
+
+  --popover: 40 33% 99%;
+  --popover-foreground: 222 24% 11%;
+
+  --muted: 38 18% 91.5%; /* #EDEAE3 */
+  --muted-foreground: 220 10% 36%; /* #535965, 6.5:1 */
+
+  --border: 36 12% 85%; /* #DDD9D0 */
+  --input: 36 12% 82%;
+  --rule-strong: 36 10% 74%;
+  --ink-3: 220 8% 42%; /* #636874, 5.1:1 */
+  --ink-soft: 222 16% 24%;
+
+  --accent: 200 90% 33%; /* #086DA0, 5.2:1 on paper */
+  --accent-foreground: 0 0% 100%;
+  --ring: 200 90% 33%;
+
+  --adversary: 27 88% 36%; /* #AD540B, 4.8:1 on paper */
+  --adversary-foreground: 0 0% 100%;
+
+  --live: 160 84% 32%;
+
+  --primary: 200 90% 33%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 38 18% 91%;
+  --secondary-foreground: 222 24% 11%;
+  --destructive: 0 72% 45%;
+  --destructive-foreground: 0 0% 100%;
+
+  --shadow-sm: 0 1px 2px 0 hsl(30 12% 20% / 0.06);
+  --shadow-md: 0 4px 16px -4px hsl(30 12% 20% / 0.1);
+  --shadow-lg: 0 16px 48px -12px hsl(30 12% 20% / 0.16);
+  --shadow-glow: 0 0 0 1px hsl(var(--accent) / 0.3),
+    0 8px 32px -10px hsl(var(--accent) / 0.3);
+
+  --grid-line: 220 10% 36% / 0.07;
+  --wash: 0.035;
+  --photo-filter: grayscale(1) contrast(1.04);
+  --cursor-blend: multiply;
+  --cursor-alpha: 0.2;
+}
+
+:root {
+  /* ---- Radii (sharper in Field Notes) ---- */
+  --radius: 0.25rem; /* buttons, 4px */
+  --radius-sm: 0.1875rem; /* chips, 3px */
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
 
   /* ---- Spacing scale + layout rhythm ---- */
   --space-px: 1px;
@@ -79,15 +158,8 @@
   --space-24: 6rem;
   --space-32: 8rem;
   --gutter: clamp(1.25rem, 5vw, 2.5rem);
-  --section-y: clamp(4rem, 10vw, 8rem);
+  --section-y: clamp(4.5rem, 10vw, 8rem);
   --container-max: 80rem;
-
-  /* ---- Shadows (incl. accent glow) ---- */
-  --shadow-sm: 0 1px 2px 0 hsl(222 40% 2% / 0.4);
-  --shadow-md: 0 4px 16px -2px hsl(222 40% 2% / 0.5);
-  --shadow-lg: 0 16px 48px -8px hsl(222 40% 2% / 0.6);
-  --shadow-glow: 0 0 0 1px hsl(var(--accent) / 0.25),
-    0 8px 40px -8px hsl(var(--accent) / 0.35);
 
   /* ---- Typography scale (fluid for display sizes) ---- */
   --text-xs: 0.75rem;
@@ -106,6 +178,8 @@
     "Segoe UI", sans-serif;
   --font-mono: var(--font-space-mono), ui-monospace, "SF Mono", "Cascadia Code",
     monospace;
+  /* editorial display face: Instrument Serif 400 + italic */
+  --font-serif: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
 
   /* ---- Motion ---- */
   --duration-fast: 150ms;
@@ -125,22 +199,10 @@
   --magnetic-radius: 100px;
   --magnetic-ease: var(--ease-spring);
 
-  --tilt-max: 8deg; /* calm 5deg · bold 11deg */
-  --tilt-in: 120ms linear;
-  --tilt-out: 550ms var(--ease-out);
-
   --cursor-lerp: 0.3;
   --cursor-grow-lerp: 0.16;
-  --cursor-rotate: 45deg;
 
   --counter-duration: 1600ms; /* ease: easeOutCubic 1-(1-p)^3 */
-
-  --shockwave-speed: 540; /* px/s, unitless for JS */
-  --shockwave-life: 850ms;
-
-  /* rgb mirror of --accent (199 89% 58%) for canvas dots + glows.
-     Update with the accent preset: ice 125,208,247 · cyan 17,214,239 · steel 111,107,240 */
-  --acc-rgb: 54, 183, 243;
 }
 
 @layer base {
@@ -156,10 +218,10 @@
   body {
     @apply bg-background text-foreground font-sans antialiased;
     font-feature-settings: "rlig" 1, "calt" 1, "ss01" 1;
-    /* subtle cool radial wash so the near-black has depth */
+    /* subtle cool wash so the ground has depth */
     background-image: radial-gradient(
       60rem 60rem at 50% -10%,
-      hsl(var(--accent) / 0.06),
+      hsl(var(--accent) / var(--wash)),
       transparent 60%
     );
     background-attachment: fixed;
@@ -194,80 +256,113 @@
 }
 
 @layer utilities {
-  /* Reusable token-driven helpers used by primitives */
   .shadow-glow {
     box-shadow: var(--shadow-glow);
   }
   .text-balance {
     text-wrap: balance;
   }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Blueprint grid: hairlines every 56px (hero), 24px inside figures */
   .bg-grid {
     background-image: linear-gradient(
         to right,
-        hsl(var(--border) / 0.5) 1px,
+        hsl(var(--grid-line)) 1px,
         transparent 1px
       ),
-      linear-gradient(to bottom, hsl(var(--border) / 0.5) 1px, transparent 1px);
-    background-size: 3.5rem 3.5rem;
+      linear-gradient(to bottom, hsl(var(--grid-line)) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .bg-grid-fine {
+    background-image: linear-gradient(
+        to right,
+        hsl(var(--grid-line)) 1px,
+        transparent 1px
+      ),
+      linear-gradient(to bottom, hsl(var(--grid-line)) 1px, transparent 1px);
+    background-size: 24px 24px;
   }
 
-  /*
-    Pointer spotlight: a soft accent wash plus a lit border segment that
-    follow the cursor. Interactions writes --mx / --my on [data-spotlight]
-    elements; without JS (touch, reduced motion) the light sits top-center.
-    Both layers use z-index:-1 inside an isolated stacking context, so they
-    paint over the card background but under its content.
-  */
-  .spotlight {
-    position: relative;
-    isolation: isolate;
-  }
-  .spotlight::before,
-  .spotlight::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity var(--duration-base) var(--ease-out);
-  }
-  .spotlight::before {
-    background: radial-gradient(
-      32rem circle at var(--mx, 50%) var(--my, -10%),
-      hsl(var(--accent) / 0.08),
-      transparent 45%
+  /* Adversarial input: an amber dashed line whose dashes drift toward the
+     system boundary (leftwards). Static under reduced motion. */
+  .threat-line {
+    height: 1.5px;
+    background-image: linear-gradient(
+      to right,
+      hsl(var(--adversary)) 0 6px,
+      transparent 6px 10px
     );
+    background-size: 10px 100%;
+    animation: threat-drift 1.6s linear infinite;
   }
-  .spotlight::after {
-    padding: 1px;
-    background: radial-gradient(
-      20rem circle at var(--mx, 50%) var(--my, -10%),
-      hsl(var(--accent) / 0.7),
-      transparent 42%
+  .threat-line-v {
+    width: 1.5px;
+    background-image: linear-gradient(
+      to bottom,
+      hsl(var(--adversary)) 0 6px,
+      transparent 6px 10px
     );
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
+    background-size: 100% 10px;
+    animation: threat-drift-v 1.6s linear infinite;
   }
-  .spotlight:hover::before,
-  .spotlight:hover::after,
-  .spotlight:focus-within::before,
-  .spotlight:focus-within::after {
-    opacity: 1;
+  /* SVG equivalent: stroke-dasharray="6 4" on the path */
+  .threat-stroke {
+    animation: threat-dash 1.6s linear infinite;
   }
-
-  /* Seamless ticker: the track holds the list twice and slides by half. */
-  .animate-marquee {
-    animation: marquee var(--marquee-duration, 45s) linear infinite;
-  }
-  .marquee-pause:hover .animate-marquee {
-    animation-play-state: paused;
-  }
-  @keyframes marquee {
+  @keyframes threat-drift {
     to {
-      transform: translateX(-50%);
+      background-position-x: -10px;
     }
   }
+  @keyframes threat-drift-v {
+    to {
+      background-position-y: 10px;
+    }
+  }
+  @keyframes threat-dash {
+    to {
+      stroke-dashoffset: -20;
+    }
+  }
+
+  /* Photos in the field-notes treatment: greyscale at rest, colour on hover */
+  .field-photo {
+    filter: var(--photo-filter);
+    transition: filter var(--duration-slow) var(--ease-out),
+      transform var(--duration-slow) var(--ease-out);
+  }
+  .group:hover .field-photo,
+  .group:focus-within .field-photo {
+    filter: none;
+  }
+
+  /* Figure strokes draw in once when their figure scrolls into view. Pair
+     with pathLength="1". Drawn by default, so no-JS and reduced motion see
+     the finished figure; FigureFrame sets data-inview="false" only while a
+     figure is still below the fold. */
+  .draw-in {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1.4s var(--ease-out) 0.15s;
+  }
+  [data-inview="false"] .draw-in {
+    stroke-dashoffset: 1;
+  }
+  /* labels and markers fade in behind the strokes */
+  .draw-fade {
+    transition: opacity 0.6s var(--ease-out) 0.9s;
+  }
+  [data-inview="false"] .draw-fade {
+    opacity: 0;
+  }
+}
+
+/* ---- Theme switch: circular reveal from the toggle (View Transitions) ---- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }

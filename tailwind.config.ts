@@ -53,13 +53,26 @@ const config: Config = {
           DEFAULT: "hsl(var(--destructive) / <alpha-value>)",
           foreground: "hsl(var(--destructive-foreground) / <alpha-value>)",
         },
+        /* amber: adversarial input and failure paths only, never decoration */
+        adversary: {
+          DEFAULT: "hsl(var(--adversary) / <alpha-value>)",
+          foreground: "hsl(var(--adversary-foreground) / <alpha-value>)",
+        },
         border: "hsl(var(--border) / <alpha-value>)",
         input: "hsl(var(--input) / <alpha-value>)",
         ring: "hsl(var(--ring) / <alpha-value>)",
+        /* chip + outline-button borders */
+        rule: "hsl(var(--rule-strong) / <alpha-value>)",
+        /* small labels */
+        "ink-3": "hsl(var(--ink-3) / <alpha-value>)",
+        /* chip text, formulas */
+        "ink-soft": "hsl(var(--ink-soft) / <alpha-value>)",
+        live: "hsl(var(--live) / <alpha-value>)",
       },
       fontFamily: {
         sans: "var(--font-sans)",
         mono: "var(--font-mono)",
+        serif: "var(--font-serif)",
       },
       fontSize: {
         xs: "var(--text-xs)",

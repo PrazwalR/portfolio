@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Plate P.01 · Assay</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0b0c0f}
+a{color:#e7ebef}a:hover{color:#35b7f3}
+</style>
+</helmet>
+<div style="position: relative; width: 1200px; height: 630px; overflow: hidden; background-color: #0b0c0f; background-image: linear-gradient(to right, rgba(143,156,174,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(143,156,174,0.05) 1px, transparent 1px); background-size: 40px 40px; color: #e7ebef; font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif">
+<svg aria-hidden="true" width="1200" height="630" viewBox="0 0 1200 630" style="position: absolute; left: 0px; top: 0px; width: 1200px; height: 630px; pointer-events: none"><path d="M24 40V24H40M1160 24H1176V40M1176 590V606H1160M40 606H24V590" fill="none" stroke="#35b7f3" stroke-width="1.5"></path></svg>
+<svg role="img" aria-label="Tick axis with the pool tick, the Chainlink reference tick, and the signed gap between them" width="616" height="200" viewBox="0 0 616 200" style="position: absolute; left: 520px; top: 180px; width: 616px; height: 200px; overflow: visible"><path d="M160 76V68H440V76" fill="none" stroke="#7d8899" stroke-width="1.2"></path><line x1="20" y1="150" x2="596" y2="150" stroke="#7d8899" stroke-width="1.2"></line><path d="M20 146v8 M44 146v8 M68 146v8 M92 146v8 M116 146v8 M140 146v8 M188 146v8 M212 146v8 M236 146v8 M260 146v8 M284 146v8 M308 146v8 M332 146v8 M356 146v8 M380 146v8 M404 146v8 M428 146v8 M452 146v8 M476 146v8 M500 146v8 M524 146v8 M548 146v8 M572 146v8 M596 146v8" stroke="#2e333d"></path><circle cx="160" cy="150" r="7" fill="#35b7f3"></circle><path d="M440 140l10 10-10 10-10-10z" fill="#0b0c0f" stroke="#35b7f3" stroke-width="1.8"></path></svg>
+<svg role="img" aria-label="Swap from the pool tick toward the reference: the arbitrage" width="264" height="8" viewBox="0 0 264 8" preserveAspectRatio="none" style="position: absolute; left: 688px; top: 380px; width: 264px; height: 8px; overflow: visible; fill: none; stroke: #f2a54a; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#f2a54a" stroke="none" style="stroke: none; fill: #f2a54a; fill: context-stroke"/></marker></defs><path d="M 0 4 L 260 4" marker-end="url(#dc-arrow-head-filled-1)"></path></svg>
+<svg role="img" aria-label="Swap from the pool tick away from the reference" width="124" height="8" viewBox="0 0 124 8" preserveAspectRatio="none" style="position: absolute; left: 548px; top: 380px; width: 124px; height: 8px; overflow: visible; fill: none; stroke: #35b7f3; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-2" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#35b7f3" stroke="none" style="stroke: none; fill: #35b7f3; fill: context-stroke"/></marker></defs><path d="M 124 4 L 4 4" marker-end="url(#dc-arrow-head-filled-2)"></path></svg>
+<div style="position: absolute; left: 520px; top: 124px; width: 616px; font-family: 'Space Mono', ui-monospace, monospace; font-size: 15px; color: #c2cad5; line-height: 22px">fee = clamp(base + 10% × captured, floor, ceiling)</div>
+<div style="position: absolute; left: 720px; top: 222px; width: 200px; font-family: 'Space Mono', ui-monospace, monospace; font-size: 13px; color: #8f9cae; text-align: center; line-height: 18px">signed gap, in ticks</div>
+<div style="position: absolute; left: 630px; top: 296px; width: 100px; font-family: 'Space Mono', ui-monospace, monospace; font-size: 13px; color: #e7ebef; text-align: center; line-height: 18px">pool</div>
+<div style="position: absolute; left: 870px; top: 296px; width: 180px; font-family: 'Space Mono', ui-monospace, monospace; font-size: 13px; color: #e7ebef; text-align: center; line-height: 18px">Chainlink reference</div>
+<div style="position: absolute; left: 1036px; top: 342px; width: 100px; font-family: 'Space Mono', ui-monospace, monospace; font-size: 11px; color: #7d8899; text-align: right; line-height: 16px">tick →</div>
+<div style="position: absolute; left: 720px; top: 404px; width: 200px; font-family: 'Space Mono', ui-monospace, monospace; font-size: 30px; color: #f2a54a; text-align: center; line-height: 36px">12.30 bp</div>
+<div style="position: absolute; left: 720px; top: 446px; width: 200px; font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif; font-size: 15px; line-height: 20px; color: #8f9cae; text-align: center">toward the reference</div>
+<div style="position: absolute; left: 550px; top: 404px; width: 120px; font-family: 'Space Mono', ui-monospace, monospace; font-size: 30px; color: #35b7f3; text-align: center; line-height: 36px">1 bp</div>
+<div style="position: absolute; left: 540px; top: 446px; width: 140px; font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif; font-size: 15px; line-height: 20px; color: #8f9cae; text-align: center">away: the floor</div>
+<div style="position: absolute; left: 64px; top: 44px; width: 560px; font-family: 'Space Mono', ui-monospace, monospace; font-size: 13px; color: #8f9cae; letter-spacing: 0.14em"><span style="color: #35b7f3">//</span> PRAZWAL.XYZ · FIELD NOTES</div>
+<div style="position: absolute; left: 736px; top: 44px; width: 400px; font-family: 'Space Mono', ui-monospace, monospace; font-size: 13px; color: #8f9cae; letter-spacing: 0.14em; text-align: right">P.01 · 2026</div>
+<div style="position: absolute; left: 64px; top: 80px; width: 1072px; height: 1px; background: #21242c"></div>
+<h1 style="position: absolute; left: 64px; top: 124px; width: 440px; margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 112px; line-height: 112px; letter-spacing: -0.01em; color: #e7ebef">Assay</h1>
+<div style="position: absolute; left: 64px; top: 262px; width: 400px; font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif; font-size: 22px; line-height: 30px; color: #8f9cae">Per-swap adverse-selection pricing for Uniswap v4</div>
+<div style="position: absolute; left: 64px; top: 346px; width: 400px; font-family: 'Space Mono', ui-monospace, monospace; font-size: 14px; color: #e7ebef; line-height: 22px">29 live swaps priced from<br>1.00 to 98.10 bp</div>
+<div style="position: absolute; left: 64px; top: 500px; width: 420px; font-family: 'Space Mono', ui-monospace, monospace; font-size: 12px; color: #8f9cae; letter-spacing: 0.1em; line-height: 18px">SOLIDITY · UNISWAP V4 · FOUNDRY · CHAINLINK</div>
+<div style="position: absolute; left: 64px; top: 530px; width: 420px; font-family: 'Space Mono', ui-monospace, monospace; font-size: 13px; color: #35b7f3; line-height: 20px">● Live · assay.prazwal.xyz</div>
+<div style="position: absolute; left: 520px; top: 548px; width: 616px; font-family: 'Space Mono', ui-monospace, monospace; font-size: 12px; color: #8f9cae; line-height: 18px">Fig. 1 · Same pool, same block, same drift. Priced by which way you trade. Base Sepolia.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":630}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

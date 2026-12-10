@@ -1,8 +1,8 @@
 /**
  * Card — surface primitive built from --card / --border / --shadow tokens.
  * Compose with CardHeader / CardTitle / CardDescription / CardContent / CardFooter.
- * Add `interactive` for the hover-lift + accent-glow treatment used by project cards.
- * Add `spotlight` for the pointer-following glow (implied by `interactive`).
+ * Field Notes surfaces are flat and ruled: no lift, no glow. `interactive`
+ * turns the border signal blue on hover for whole-card links.
  */
 import * as React from "react";
 
@@ -10,19 +10,15 @@ import { cn } from "@/lib/utils";
 
 interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   interactive?: boolean;
-  spotlight?: boolean;
 }
 
 const Card = React.forwardRef<HTMLDivElement, CardProps>(
-  ({ className, interactive = false, spotlight = interactive, ...props }, ref) => (
+  ({ className, interactive = false, ...props }, ref) => (
     <div
       ref={ref}
-      data-spotlight={spotlight ? "" : undefined}
       className={cn(
-        "rounded-xl border border-border bg-card text-card-foreground shadow-md transition-[transform,box-shadow,border-color] duration-base ease-out",
-        spotlight && "spotlight",
-        interactive &&
-          "hover:-translate-y-1 hover:border-accent/40 hover:shadow-glow",
+        "relative rounded border border-border bg-card text-card-foreground transition-colors duration-base ease-out",
+        interactive && "hover:border-accent/60",
         className
       )}
       {...props}

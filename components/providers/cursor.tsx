@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 /**
- * Soft glow spotlight cursor. A blurred accent light eases after the pointer
- * (mix-blend-screen so it adds light over the dark UI), brightening + growing
+ * Soft glow cursor. A blurred accent light eases after the pointer (screen
+ * blend at night so it adds light, multiply by day so it tints), growing
  * over interactive elements and dimming on press. Position/grow lerp at the
  * --cursor-* tokens. Renders nothing on touch or under prefers-reduced-motion.
  */
@@ -42,7 +42,7 @@ export function Cursor() {
       py = e.clientY;
       vis = 1;
       const hit = (e.target as Element | null)?.closest?.(
-        "[data-cursor=link],[data-tilt],a,button,input,textarea,[role=button]"
+        "[data-cursor=link],a,button,input,textarea,[role=button]"
       );
       tGrow = hit ? 1 : 0;
     };
@@ -86,10 +86,11 @@ export function Cursor() {
     <div
       ref={ref}
       aria-hidden
-      className="pointer-events-none fixed left-0 top-0 z-[90] h-14 w-14 rounded-full opacity-0 blur-lg mix-blend-screen"
+      className="pointer-events-none fixed left-0 top-0 z-[90] h-14 w-14 rounded-full opacity-0 blur-lg"
       style={{
         background:
-          "radial-gradient(circle, hsl(var(--accent) / 0.7), hsl(var(--accent) / 0) 70%)",
+          "radial-gradient(circle, hsl(var(--accent) / var(--cursor-alpha)), hsl(var(--accent) / 0) 70%)",
+        mixBlendMode: "var(--cursor-blend)" as CSSProperties["mixBlendMode"],
         willChange: "transform, opacity",
       }}
     />

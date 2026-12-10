@@ -43,8 +43,8 @@ export function CopyButton({
       title={copied ? "Copied" : `Copy ${label}`}
       data-cursor="link"
       className={cn(
-        "inline-flex size-12 items-center justify-center rounded-md border border-border text-muted-foreground transition-[color,border-color] duration-fast ease-out hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-        copied && "border-emerald-400/50 text-emerald-400 hover:border-emerald-400/50 hover:text-emerald-400",
+        "inline-flex size-12 items-center justify-center rounded border border-rule text-muted-foreground transition-[color,border-color] duration-fast ease-out hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        copied && "border-live/60 text-live hover:border-live/60 hover:text-live",
         className
       )}
     >

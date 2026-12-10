@@ -1,0 +1,31 @@
+/*
+  Field Notes direction: token additions for app/globals.css.
+  Same HSL-triplet convention as the existing :root block.
+  Everything not listed here stays exactly as it is today.
+*/
+
+:root {
+  /* NEW: the second accent. Marks adversarial input and failure paths only
+     (arbitrage, sandwiches, failed steps, liquidation). Never decorative. */
+  --adversary: 33 87% 62%;            /* #F2A54A */
+  --adversary-foreground: 222 47% 6%;
+
+  /* NEW: in-between neutrals the design uses */
+  --rule-strong: 220 14% 21%;         /* #2E333D  chip + outline-button borders */
+  --ink-3: 216 12% 55%;               /* #7D8899  small labels, passes 4.5:1 on --background */
+  --ink-soft: 215 18% 80%;            /* #C2CAD5  chip text, formulas */
+
+  /* CHANGED: sharper corners (was 0.75rem / 0.375rem) */
+  --radius: 0.25rem;                  /* buttons, 4px */
+  --radius-sm: 0.1875rem;             /* chips, 3px */
+
+  /* NEW: editorial display face. Load Instrument Serif (400 + italic) via
+     next/font/google in app/layout.tsx with variable: "--font-instrument-serif" */
+  --font-serif: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
+}
+
+/* tailwind.config.ts additions:
+     colors.adversary = { DEFAULT: "hsl(var(--adversary) / <alpha-value>)",
+                          foreground: "hsl(var(--adversary-foreground) / <alpha-value>)" }
+     fontFamily.serif  = "var(--font-serif)"
+*/

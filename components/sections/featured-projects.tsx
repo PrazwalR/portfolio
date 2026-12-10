@@ -1,103 +1,124 @@
-import { ArrowUpRight, Github } from "lucide-react";
-
-import { projects } from "@/content/projects";
-import {
-  Badge,
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-  Container,
-  SectionHeading,
-} from "@/components/ui";
+import { projects, type Project } from "@/content/projects";
+import { Badge, Container, SectionHeading } from "@/components/ui";
 import { Reveal } from "@/components/motion/reveal";
+import { ProjectFigure } from "@/components/figures/project-figures";
+import { compactNumber, getPackageFacts, type PackageFacts } from "@/lib/registry";
 
-export function FeaturedProjects() {
+function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <section
-      id="work"
-      aria-labelledby="work-title"
-      className="border-t border-border/60 py-section"
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-cursor="link"
+      className="group/link inline-flex items-center gap-1.5 font-mono text-[13px] text-foreground underline-offset-4 transition-colors duration-fast hover:text-accent hover:underline"
     >
+      {children}
+      <span
+        aria-hidden
+        className="transition-transform duration-base ease-out group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
+      >
+        ↗
+      </span>
+    </a>
+  );
+}
+
+function ProjectRow({
+  project: p,
+  index,
+  facts,
+}: {
+  project: Project;
+  index: number;
+  facts: PackageFacts | null;
+}) {
+  const num = String(index + 1).padStart(2, "0");
+  return (
+    <article
+      id={`project-${p.slug}`}
+      aria-labelledby={`project-${p.slug}-title`}
+      className="grid scroll-mt-24 gap-x-12 gap-y-8 border-t border-border py-12 lg:grid-cols-[7.5rem_minmax(0,1fr)] xl:grid-cols-[7.5rem_minmax(0,1fr)_30rem]"
+    >
+      <dl className="flex flex-row flex-wrap gap-x-4 gap-y-1.5 font-mono text-xs text-muted-foreground lg:flex-col">
+        <dt className="sr-only">Project</dt>
+        <dd className="text-accent">P.{num}</dd>
+        <dt className="sr-only">Year</dt>
+        <dd>{p.year}</dd>
+        <dt className="sr-only">Layer</dt>
+        <dd>{p.layer}</dd>
+        {facts ? (
+          <>
+            <dt className="sr-only">Latest release</dt>
+            <dd className="text-ink-3 lg:mt-3">v{facts.version}</dd>
+          </>
+        ) : null}
+        {facts?.downloads ? (
+          <>
+            <dt className="sr-only">Downloads</dt>
+            <dd className="text-ink-3">{compactNumber(facts.downloads)} downloads</dd>
+          </>
+        ) : null}
+      </dl>
+
+      <div className="flex min-w-0 flex-col gap-4">
+        <h3
+          id={`project-${p.slug}-title`}
+          className="font-serif text-[clamp(2.5rem,4.5vw,3.25rem)] font-normal leading-none"
+        >
+          {p.name}
+        </h3>
+        <p className="font-mono text-sm text-accent">{p.tagline}</p>
+        <p className="max-w-[62ch] text-pretty leading-[1.65] text-muted-foreground">
+          {p.description}
+        </p>
+        <ul className="flex flex-wrap gap-2" aria-label={`${p.name} stack`}>
+          {p.stack.map((t) => (
+            <li key={t}>
+              <Badge className="px-2.5 py-1">{t}</Badge>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-1 flex flex-wrap items-center gap-x-6 gap-y-2">
+          <ExternalLink href={p.href}>Repository</ExternalLink>
+          {p.published ? (
+            <ExternalLink href={p.published.href}>{p.published.label}</ExternalLink>
+          ) : null}
+        </div>
+      </div>
+
+      <ProjectFigure
+        project={p}
+        n={`${index + 1}.1`}
+        className="lg:col-start-2 lg:max-w-[30rem] xl:col-start-auto"
+      />
+    </article>
+  );
+}
+
+export async function FeaturedProjects() {
+  const facts = await Promise.all(
+    projects.map((p) => (p.registry ? getPackageFacts(p.registry) : null))
+  );
+
+  return (
+    <section id="work" aria-labelledby="work-title" className="py-section">
       <Container>
         <Reveal>
           <SectionHeading
             index="01"
-            eyebrow="Featured Work"
+            eyebrow="Selected work"
             titleId="work-title"
             title="Projects I've shipped"
             description="Production tooling and protocols across DeFi, infrastructure, and developer experience."
+            layout="split"
           />
         </Reveal>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2">
-          {projects.map((project, i) => (
-            <Reveal key={project.name} delay={i * 0.065}>
-              <div
-                data-tilt
-                data-cursor="link"
-                className="group h-full [transform-style:preserve-3d] will-change-transform"
-              >
-                <Card
-                  spotlight
-                  className="flex h-full flex-col transition-[border-color,box-shadow] duration-base ease-out hover:border-accent/40 hover:shadow-glow"
-                >
-                <CardHeader>
-                  <div className="flex items-baseline justify-between gap-3">
-                    <CardTitle className="flex items-center gap-1.5">
-                      <a
-                        href={project.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="after:absolute after:inset-0 focus:outline-none"
-                      >
-                        {project.name}
-                      </a>
-                      <ArrowUpRight className="size-4 text-muted-foreground transition-[color,transform] duration-base ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
-                    </CardTitle>
-                    <span className="font-mono text-xs text-muted-foreground">
-                      {project.year}
-                    </span>
-                  </div>
-                  <p className="font-mono text-sm text-accent">
-                    {project.tagline}
-                  </p>
-                </CardHeader>
-                <CardContent className="flex-1">
-                  <CardDescription>{project.description}</CardDescription>
-                </CardContent>
-                <CardFooter className="flex-col items-start gap-4">
-                  <div className="flex flex-wrap gap-2">
-                    {project.stack.map((tech) => (
-                      <Badge key={tech}>{tech}</Badge>
-                    ))}
-                  </div>
-                  <div className="relative z-10 flex flex-wrap items-center gap-4 font-mono text-xs">
-                    <a
-                      href={project.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
-                    >
-                      <Github className="size-3.5" />
-                      Repository
-                    </a>
-                    {project.published ? (
-                      <a
-                        href={project.published.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-accent"
-                      >
-                        {project.published.label}
-                      </a>
-                    ) : null}
-                  </div>
-                </CardFooter>
-                </Card>
-              </div>
+        <div className="mt-16 flex flex-col border-b border-border">
+          {projects.map((p, i) => (
+            <Reveal key={p.slug}>
+              <ProjectRow project={p} index={i} facts={facts[i] ?? null} />
             </Reveal>
           ))}
         </div>

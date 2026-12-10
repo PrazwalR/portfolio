@@ -12,16 +12,16 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "relative overflow-hidden inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-fast ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
+  "relative overflow-hidden inline-flex items-center justify-center gap-2 whitespace-nowrap rounded font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-fast ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         primary:
-          "bg-primary text-primary-foreground hover:-translate-y-0.5 hover:shadow-glow",
+          "bg-primary text-primary-foreground hover:bg-primary/90 hover:shadow-glow",
         secondary:
           "border border-border bg-secondary text-secondary-foreground hover:bg-muted",
         outline:
-          "border border-border bg-transparent text-foreground hover:border-accent hover:text-accent",
+          "border border-rule bg-transparent text-foreground hover:border-accent hover:text-accent",
         ghost: "text-foreground hover:bg-muted",
         link: "text-accent underline-offset-4 hover:underline",
       },

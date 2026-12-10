@@ -4,26 +4,44 @@ import * as React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
 /**
- * Reveal — fade + slide-up on scroll-into-view. Falls back to a plain wrapper
- * (no animation) when the user prefers reduced motion.
+ * Reveal — fade + slide-up on scroll-into-view. Falls back to a plain element
+ * (no animation) when the user prefers reduced motion. `as` keeps list markup
+ * valid (`<Reveal as="li">` inside a <ul>/<ol>).
  */
-interface RevealProps extends React.HTMLAttributes<HTMLDivElement> {
+type RevealTag = "div" | "li" | "article";
+
+interface RevealProps extends React.HTMLAttributes<HTMLElement> {
   delay?: number;
+  as?: RevealTag;
 }
 
-export function Reveal({ children, delay = 0, className, ...props }: RevealProps) {
+const motionTags = {
+  div: motion.div,
+  li: motion.li,
+  article: motion.article,
+} as const;
+
+export function Reveal({
+  children,
+  delay = 0,
+  className,
+  as = "div",
+  ...props
+}: RevealProps) {
   const reduce = useReducedMotion();
 
   if (reduce) {
+    const Tag = as;
     return (
-      <div className={className} {...props}>
+      <Tag className={className} {...props}>
         {children}
-      </div>
+      </Tag>
     );
   }
 
+  const MotionTag = motionTags[as] as typeof motion.div;
   return (
-    <motion.div
+    <MotionTag
       className={className}
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -32,6 +50,6 @@ export function Reveal({ children, delay = 0, className, ...props }: RevealProps
       {...(props as React.ComponentProps<typeof motion.div>)}
     >
       {children}
-    </motion.div>
+    </MotionTag>
   );
 }

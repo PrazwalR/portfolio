@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 
 /**
  * Per-character hero name entrance: each glyph rises + de-rotates into place
@@ -25,31 +25,43 @@ export function AnimatedName({
     setShown(true);
   }, []);
 
-  const chars = Array.from(text);
+  // characters are animated one by one, but grouped per word so a line can
+  // only break between words ("Prazwal / Ratti", never "Prazw / al")
+  const words = text.split(" ");
+  let index = 0;
 
   return (
     <span className={className} aria-label={text}>
-      {chars.map((ch, i) => (
-        <span
-          key={i}
-          aria-hidden
-          className="inline-block whitespace-pre will-change-transform"
-          style={
-            reduce
-              ? undefined
-              : {
-                  opacity: shown ? 1 : 0,
-                  transform: shown
-                    ? "translateY(0) rotate(0deg)"
-                    : "translateY(46px) rotate(8deg)",
-                  transition: `transform 760ms var(--ease-out) ${
-                    200 + i * 46
-                  }ms, opacity 760ms var(--ease-out) ${200 + i * 46}ms`,
-                }
-          }
-        >
-          {ch === " " ? " " : ch}
-        </span>
+      {words.map((word, w) => (
+        <Fragment key={w}>
+          {w > 0 ? " " : null}
+          <span aria-hidden className="inline-block whitespace-nowrap">
+            {Array.from(word).map((ch) => {
+              const i = index++;
+              return (
+                <span
+                  key={i}
+                  className="inline-block will-change-transform"
+                  style={
+                    reduce
+                      ? undefined
+                      : {
+                          opacity: shown ? 1 : 0,
+                          transform: shown
+                            ? "translateY(0) rotate(0deg)"
+                            : "translateY(46px) rotate(8deg)",
+                          transition: `transform 760ms var(--ease-out) ${
+                            200 + i * 46
+                          }ms, opacity 760ms var(--ease-out) ${200 + i * 46}ms`,
+                        }
+                  }
+                >
+                  {ch}
+                </span>
+              );
+            })}
+          </span>
+        </Fragment>
       ))}
     </span>
   );

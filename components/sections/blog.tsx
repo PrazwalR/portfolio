@@ -1,25 +1,13 @@
-import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
 import { posts } from "@/content/blog";
-import {
-  Badge,
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  Container,
-  SectionHeading,
-} from "@/components/ui";
+import { Container, SectionHeading } from "@/components/ui";
 import { Reveal } from "@/components/motion/reveal";
+import { PostList } from "@/components/blog/post-list";
 
 export function Blog() {
   return (
-    <section
-      id="blog"
-      aria-labelledby="blog-title"
-      className="border-t border-border/60 py-section"
-    >
+    <section id="blog" aria-labelledby="blog-title" className="py-section">
       <Container>
         <Reveal>
           <SectionHeading
@@ -28,64 +16,33 @@ export function Blog() {
             titleId="blog-title"
             title="From the blog"
             description="Notes on Rust, DeFi, and building at the systems layer."
+            layout="split"
           />
         </Reveal>
 
         {posts.length === 0 ? (
-          <Reveal delay={0.05}>
-            <Card className="mt-12">
-              <CardContent className="flex flex-col items-start gap-3 p-8">
-                <Badge variant="accent">Coming soon</Badge>
-                <p className="max-w-xl text-balance leading-relaxed text-muted-foreground">
-                  Posts are on the way. This section is wired to{" "}
-                  <code className="font-mono text-foreground">
-                    content/blog.ts
-                  </code>{" "}
-                  — add entries there (or MDX under{" "}
-                  <code className="font-mono text-foreground">app/blog</code>)
-                  and cards render automatically.
-                </p>
-              </CardContent>
-            </Card>
-          </Reveal>
+          <p className="mt-16 border-y border-border py-8 font-mono text-sm text-muted-foreground">
+            Posts are on the way.
+          </p>
         ) : (
           <>
-            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {posts.slice(0, 3).map((post, i) => (
-                <Reveal key={post.slug} delay={i * 0.05}>
-                  <Card interactive className="group h-full">
-                    <CardHeader>
-                      <span className="font-mono text-xs text-muted-foreground">
-                        {post.date}
-                      </span>
-                      <CardTitle className="flex items-start gap-1.5 text-lg">
-                        <Link
-                          href={`/blog/${post.slug}`}
-                          className="after:absolute after:inset-0"
-                        >
-                          {post.title}
-                        </Link>
-                        <ArrowUpRight className="mt-1 size-4 shrink-0 text-muted-foreground transition-[color,transform] duration-base ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-sm leading-relaxed text-muted-foreground">
-                        {post.excerpt}
-                      </p>
-                    </CardContent>
-                  </Card>
-                </Reveal>
-              ))}
+            <div className="mt-16">
+              <PostList posts={posts.slice(0, 3)} total={posts.length} />
             </div>
-            <Reveal delay={0.1}>
+            {posts.length > 3 ? (
               <Link
                 href="/blog"
-                className="mt-8 inline-flex items-center gap-1.5 font-mono text-sm text-muted-foreground transition-colors hover:text-accent"
+                className="group mt-8 inline-flex items-center gap-1.5 font-mono text-[13px] text-foreground underline-offset-4 transition-colors hover:text-accent hover:underline"
               >
-                All writing
-                <ArrowUpRight className="size-4" />
+                All writing ({posts.length})
+                <span
+                  aria-hidden
+                  className="transition-transform duration-base ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                >
+                  ↗
+                </span>
               </Link>
-            </Reveal>
+            ) : null}
           </>
         )}
       </Container>

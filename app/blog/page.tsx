@@ -1,20 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
 import { posts } from "@/content/blog";
 import { SiteHeader } from "@/components/site-header";
 import { ContactFooter } from "@/components/sections/contact-footer";
-import {
-  Badge,
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  Container,
-  HomeLink,
-  SectionHeading,
-} from "@/components/ui";
+import { Container, HomeLink, SectionHeading } from "@/components/ui";
+import { PostList } from "@/components/blog/post-list";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -36,6 +27,7 @@ export default function BlogIndexPage() {
         <div className="mt-8">
           <SectionHeading
             as="h1"
+            size="page"
             eyebrow="Writing"
             title="Blog"
             description="Notes on Rust, DeFi, and building at the systems layer."
@@ -43,40 +35,12 @@ export default function BlogIndexPage() {
         </div>
 
         {posts.length === 0 ? (
-          <Card className="mt-12">
-            <CardContent className="flex flex-col items-start gap-3 p-8">
-              <Badge variant="accent">Coming soon</Badge>
-              <p className="max-w-xl text-balance leading-relaxed text-muted-foreground">
-                No posts yet. Add entries to{" "}
-                <code className="font-mono text-foreground">content/blog.ts</code>{" "}
-                (or wire MDX in this route) and they&apos;ll appear here.
-              </p>
-            </CardContent>
-          </Card>
+          <p className="mt-16 border-y border-border py-8 font-mono text-sm text-muted-foreground">
+            Posts are on the way.
+          </p>
         ) : (
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {posts.map((post) => (
-              <Card key={post.slug} interactive className="group h-full">
-                <CardHeader>
-                  <span className="font-mono text-xs text-muted-foreground">
-                    {post.date}
-                  </span>
-                  <CardTitle className="text-lg">
-                    <Link
-                      href={`/blog/${post.slug}`}
-                      className="after:absolute after:inset-0"
-                    >
-                      {post.title}
-                    </Link>
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm leading-relaxed text-muted-foreground">
-                    {post.excerpt}
-                  </p>
-                </CardContent>
-              </Card>
-            ))}
+          <div className="mt-16">
+            <PostList posts={posts} headingLevel="h2" />
           </div>
         )}
       </Container>
