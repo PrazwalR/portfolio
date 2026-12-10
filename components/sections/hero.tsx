@@ -1,109 +1,109 @@
-import { ArrowRight, Github, Linkedin } from "lucide-react";
+import { ArrowRight, FileText, Github, Linkedin } from "lucide-react";
 
 import { site } from "@/content/site";
 import { Button, Container } from "@/components/ui";
 import { XLogo } from "@/components/ui/x-logo";
+import { HeroBackground } from "@/components/hero/hero-background";
 import { AnimatedName } from "@/components/hero/animated-name";
-import { ThreatModel } from "@/components/figures/threat-model";
-
-/** Splits the tagline so its closing phrase can be set in blue italic. */
-function Tagline() {
-  const { tagline, taglineEmphasis } = site;
-  if (!tagline.endsWith(taglineEmphasis)) return <>{tagline}</>;
-  return (
-    <>
-      {tagline.slice(0, -taglineEmphasis.length)}
-      <em className="text-accent">{taglineEmphasis}</em>
-    </>
-  );
-}
-
-const socials = [
-  { href: site.socials.github, label: "GitHub", icon: <Github /> },
-  { href: site.socials.linkedin, label: "LinkedIn", icon: <Linkedin /> },
-  { href: site.socials.x, label: "X", icon: <XLogo /> },
-];
+import { SpeakerPortrait } from "@/components/hero/speaker-portrait";
 
 export function Hero() {
   return (
     <section
       id="top"
       aria-labelledby="hero-title"
-      className="relative overflow-hidden bg-grid pt-16"
+      className="relative flex min-h-dvh items-center overflow-hidden pt-16"
     >
-      {/* the grid fades out toward the bottom edge */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-background"
-      />
-      <Container className="relative pb-24 pt-20 sm:pt-24 lg:pb-28">
-        <div className="grid items-center gap-x-16 gap-y-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,36rem)] xl:grid-cols-[minmax(0,1fr)_40rem]">
-          <div className="min-w-0">
-            <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-muted-foreground">
-              <span aria-hidden className="relative flex size-2">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-live/60 motion-reduce:hidden" />
-                <span className="relative inline-flex size-2 rounded-full bg-live" />
-              </span>
-              <span className="text-foreground">{site.status}</span>
-              <span aria-hidden className="text-ink-3">
-                /
-              </span>
-              {site.location}
-            </p>
-
-            <h1
-              id="hero-title"
-              className="mt-7 text-balance text-[clamp(3.25rem,7vw,6rem)] font-semibold leading-[0.98] tracking-[-0.035em]"
-            >
-              <AnimatedName text={site.name} />
-            </h1>
-            <p className="mt-5 font-mono text-base text-accent">{site.role}</p>
-
-            <p className="mt-8 max-w-[34rem] text-pretty font-serif text-[clamp(1.75rem,3.2vw,2.625rem)] leading-[1.14] text-foreground">
-              <Tagline />
-            </p>
-
-            <div className="mt-10 flex flex-wrap items-center gap-3">
-              <Button asChild size="lg" className="min-h-12">
-                <a href="#work" data-magnetic data-btn data-cursor="link">
-                  <span className="relative z-10 inline-flex items-center gap-2">
-                    View work
-                    <ArrowRight />
-                  </span>
-                </a>
-              </Button>
-              <Button asChild size="lg" variant="outline" className="min-h-12">
+      <HeroBackground />
+      <Container className="py-section">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+          <div className="order-2 max-w-2xl lg:order-1">
+          <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-border/80 bg-card/60 py-1 pl-2.5 pr-3.5 font-mono text-xs text-muted-foreground backdrop-blur-sm">
+            <span aria-hidden className="relative flex size-2">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-live/60 motion-reduce:hidden" />
+              <span className="relative inline-flex size-2 rounded-full bg-live" />
+            </span>
+            <span className="text-foreground/90">{site.status}</span>
+            <span aria-hidden className="text-border">/</span>
+            {site.location}
+          </div>
+          <h1
+            id="hero-title"
+            className="text-balance text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl"
+          >
+            <AnimatedName text={site.name} />
+          </h1>
+          <p className="mt-4 font-mono text-base text-accent sm:text-lg">
+            {site.role}
+          </p>
+          <p className="mt-6 max-w-2xl text-balance text-lg leading-relaxed text-muted-foreground">
+            {site.tagline}
+          </p>
+          <div className="mt-9 flex flex-wrap items-center gap-3">
+            <Button asChild size="lg">
+              <a href="#work" data-magnetic data-btn data-cursor="link">
+                <span className="relative z-10 inline-flex items-center gap-2">
+                  View work
+                  <ArrowRight />
+                </span>
+              </a>
+            </Button>
+            <Button asChild size="lg" variant="outline">
+              <a
+                href={site.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-magnetic
+                data-btn
+                data-cursor="link"
+              >
+                <span className="relative z-10 inline-flex items-center gap-2">
+                  <FileText />
+                  Résumé
+                </span>
+              </a>
+            </Button>
+            <div className="flex items-center gap-1 sm:ml-1">
+              <Button asChild size="icon" variant="ghost" className="size-12 [&_svg]:size-5">
                 <a
-                  href={site.resumeUrl}
+                  href={site.socials.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  data-magnetic
-                  data-btn
+                  aria-label="GitHub"
+                  title="GitHub"
                   data-cursor="link"
                 >
-                  <span className="relative z-10">Résumé</span>
+                  <Github />
                 </a>
               </Button>
-              <div className="flex items-center sm:ml-1">
-                {socials.map((s) => (
-                  <a
-                    key={s.label}
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={s.label}
-                    title={s.label}
-                    data-cursor="link"
-                    className="inline-flex size-12 items-center justify-center rounded text-muted-foreground transition-colors duration-fast hover:text-accent [&_svg]:size-5"
-                  >
-                    {s.icon}
-                  </a>
-                ))}
-              </div>
+              <Button asChild size="icon" variant="ghost" className="size-12 [&_svg]:size-5">
+                <a
+                  href={site.socials.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  title="LinkedIn"
+                  data-cursor="link"
+                >
+                  <Linkedin />
+                </a>
+              </Button>
+              <Button asChild size="icon" variant="ghost" className="size-12">
+                <a
+                  href={site.socials.x}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="X"
+                  title="X"
+                  data-cursor="link"
+                >
+                  <XLogo />
+                </a>
+              </Button>
             </div>
           </div>
-
-          <ThreatModel />
+          </div>
+          <SpeakerPortrait className="order-1 lg:order-2" />
         </div>
       </Container>
     </section>

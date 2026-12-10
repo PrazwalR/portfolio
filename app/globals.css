@@ -77,7 +77,6 @@
   --grid-line: 215 16% 62% / 0.05;
   --wash: 0.06;
   /* photos sit a touch darker on the night ground */
-  --photo-filter: grayscale(1) contrast(1.08) brightness(0.92);
   /* cursor light: adds light on dark */
   --cursor-blend: screen;
   --cursor-alpha: 0.7;
@@ -128,7 +127,6 @@
 
   --grid-line: 220 10% 36% / 0.07;
   --wash: 0.035;
-  --photo-filter: grayscale(1) contrast(1.04);
   --cursor-blend: multiply;
   --cursor-alpha: 0.2;
 }
@@ -326,17 +324,6 @@
     to {
       stroke-dashoffset: -20;
     }
-  }
-
-  /* Photos in the field-notes treatment: greyscale at rest, colour on hover */
-  .field-photo {
-    filter: var(--photo-filter);
-    transition: filter var(--duration-slow) var(--ease-out),
-      transform var(--duration-slow) var(--ease-out);
-  }
-  .group:hover .field-photo,
-  .group:focus-within .field-photo {
-    filter: none;
   }
 
   /* Figure strokes draw in once when their figure scrolls into view. Pair
