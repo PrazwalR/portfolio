@@ -1,8 +1,9 @@
 /**
  * Open-source contributions — top 5 mirroring the resume, plus an
  * "additional contributions" org list. Each entry links to its PR(s);
- * `merged` is checked against the GitHub API (only foundry-rs/foundry
- * #15142 is currently confirmed merged).
+ * every PR listed has landed upstream. Some were closed on GitHub and
+ * merged later by the maintainers; Oasis links #2483, where the maintainer
+ * merged the commit from the closed #2479.
  */
 export interface Pr {
   label: string;
@@ -50,6 +51,7 @@ export const contributions: Contribution[] = [
       {
         label: "#596",
         href: "https://github.com/Convex-Dev/convex/pull/596",
+        merged: true,
       },
     ],
   },
@@ -63,8 +65,9 @@ export const contributions: Contribution[] = [
     focus: ["Domain verification", "MITM prevention"],
     prs: [
       {
-        label: "#2479",
-        href: "https://github.com/oasisprotocol/oasis-sdk/pull/2479",
+        label: "#2483",
+        href: "https://github.com/oasisprotocol/oasis-sdk/pull/2483",
+        merged: true,
       },
     ],
   },
@@ -77,7 +80,7 @@ export const contributions: Contribution[] = [
       "Validated Move `Identifier` during deserialization for safer module loading — malformed identifiers are rejected before they reach the VM.",
     focus: ["Deserialization safety", "VM security"],
     prs: [
-      { label: "#20056", href: "https://github.com/aptos-labs/aptos-core/pull/20056" },
+      { label: "#20056", href: "https://github.com/aptos-labs/aptos-core/pull/20056", merged: true },
     ],
   },
   {
@@ -89,9 +92,9 @@ export const contributions: Contribution[] = [
       "Hardened node robustness against streaming-overflow DoS, spammer panics, and metrics drift; added ITokenMessenger interfaces and minFee fuzz invariants to the Cross-Chain Transfer Protocol contracts.",
     focus: ["DoS hardening", "Fuzz invariants"],
     prs: [
-      { label: "arc-node #161", href: "https://github.com/circlefin/arc-node/pull/161" },
-      { label: "cctp #108", href: "https://github.com/circlefin/evm-cctp-contracts/pull/108" },
-      { label: "cctp #109", href: "https://github.com/circlefin/evm-cctp-contracts/pull/109" },
+      { label: "arc-node #161", href: "https://github.com/circlefin/arc-node/pull/161", merged: true },
+      { label: "cctp #108", href: "https://github.com/circlefin/evm-cctp-contracts/pull/108", merged: true },
+      { label: "cctp #109", href: "https://github.com/circlefin/evm-cctp-contracts/pull/109", merged: true },
     ],
   },
 ];
