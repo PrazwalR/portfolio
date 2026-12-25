@@ -1,6 +1,7 @@
 import { projects, type Project } from "@/content/projects";
 import { Badge, Container, SectionHeading } from "@/components/ui";
 import { Reveal } from "@/components/motion/reveal";
+import { ParticlePlate } from "@/components/particles/particle-plate";
 import { ProjectFigure } from "@/components/figures/project-figures";
 import { compactNumber, getPackageFacts, type PackageFacts } from "@/lib/registry";
 
@@ -112,6 +113,7 @@ export async function FeaturedProjects() {
             title="Projects I've shipped"
             description="Production tooling and protocols across DeFi, infrastructure, and developer experience."
             layout="split"
+            art={<ParticlePlate shape="amm" plate="01" caption="constant product, x · y = k" />}
           />
         </Reveal>
 

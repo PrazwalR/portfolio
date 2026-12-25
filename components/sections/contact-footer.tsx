@@ -4,6 +4,7 @@ import { site } from "@/content/site";
 import { Button, Container, SectionLabel } from "@/components/ui";
 import { CopyButton } from "@/components/ui/copy-button";
 import { Reveal } from "@/components/motion/reveal";
+import { ParticlePlate } from "@/components/particles/particle-plate";
 
 const textLinks = [
   { label: "X", href: site.socials.x },
@@ -18,19 +19,24 @@ export function ContactFooter() {
       className="relative border-t border-border bg-card"
     >
       <Container className="pt-section">
-        <Reveal className="flex flex-col gap-6">
-          <SectionLabel index="07">Contact</SectionLabel>
-          <h2
-            id="contact-title"
-            className="text-balance font-serif text-[clamp(3rem,7vw,6rem)] font-normal leading-[0.98] tracking-[-0.015em]"
-          >
-            Let&apos;s build <em className="text-accent">something.</em>
-          </h2>
-          <p className="max-w-xl text-pretty text-[1.0625rem] leading-relaxed text-muted-foreground">
-            Open to roles, collaborations, and interesting problems at the
-            systems layer. The fastest way to reach me is email.
-          </p>
-        </Reveal>
+        <div className="grid items-end gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:gap-16">
+          <Reveal className="flex flex-col gap-6">
+            <SectionLabel index="07">Contact</SectionLabel>
+            <h2
+              id="contact-title"
+              className="text-balance font-serif text-[clamp(3rem,7vw,6rem)] font-normal leading-[0.98] tracking-[-0.015em]"
+            >
+              Let&apos;s build <em className="text-accent">something.</em>
+            </h2>
+            <p className="max-w-xl text-pretty text-[1.0625rem] leading-relaxed text-muted-foreground">
+              Open to roles, collaborations, and interesting problems at the
+              systems layer. The fastest way to reach me is email.
+            </p>
+          </Reveal>
+          <Reveal delay={0.05}>
+            <ParticlePlate shape="plane" plate="07" caption="lands in my inbox" />
+          </Reveal>
+        </div>
 
         <Reveal delay={0.05}>
           <div className="mt-10 flex flex-wrap items-center gap-3">

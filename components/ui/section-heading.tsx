@@ -4,6 +4,9 @@
  *
  * `layout="split"` sets the description to the right of the title on wide
  * screens (the Selected Work treatment); `stacked` keeps it underneath.
+ * Passing `art` (a section plate) puts it in the right-hand column on wide
+ * screens, with the description under the title, and below the heading on
+ * narrow ones.
  * Renders a semantic <h2> by default; pass `as="h1"` on standalone pages
  * (e.g. /blog) that have no other h1. The homepage's h1 is the hero name.
  */
@@ -24,6 +27,8 @@ interface SectionHeadingProps
   /** "display" for the big section titles, "page" for standalone page titles */
   size?: "display" | "page";
   as?: "h1" | "h2";
+  /** a plate shown beside the heading, e.g. <ParticlePlate /> */
+  art?: React.ReactNode;
 }
 
 function SectionLabel({
@@ -63,19 +68,20 @@ function SectionHeading({
   layout = "stacked",
   size = "display",
   as: Heading = "h2",
+  art,
   className,
   ...props
 }: SectionHeadingProps) {
-  const split = layout === "split" && align === "left";
+  const split = layout === "split" && align === "left" && !art;
 
-  return (
+  const heading = (
     <div
       className={cn(
         "flex flex-col gap-5",
         align === "center" && "items-center text-center",
-        className
+        !art && className
       )}
-      {...props}
+      {...(art ? {} : props)}
     >
       {eyebrow ? <SectionLabel index={index}>{eyebrow}</SectionLabel> : null}
       <div
@@ -108,6 +114,21 @@ function SectionHeading({
           </p>
         ) : null}
       </div>
+    </div>
+  );
+
+  if (!art) return heading;
+
+  return (
+    <div
+      className={cn(
+        "grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:items-end lg:gap-16",
+        className
+      )}
+      {...props}
+    >
+      {heading}
+      {art}
     </div>
   );
 }

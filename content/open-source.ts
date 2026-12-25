@@ -1,9 +1,10 @@
 /**
- * Open-source contributions — top 5 mirroring the resume, plus an
+ * Open-source contributions — the top entries mirroring the resume, plus an
  * "additional contributions" org list. Each entry links to its PR(s);
- * every PR listed has landed upstream. Some were closed on GitHub and
+ * PRs marked `merged` have landed upstream. Some were closed on GitHub and
  * merged later by the maintainers; Oasis links #2483, where the maintainer
- * merged the commit from the closed #2479.
+ * merged the commit from the closed #2479. OpenZeppelin #6888 is still in
+ * review.
  */
 export interface Pr {
   label: string;
@@ -23,6 +24,21 @@ export interface Contribution {
 }
 
 export const contributions: Contribution[] = [
+  {
+    org: "OpenZeppelin",
+    repo: "OpenZeppelin/openzeppelin-contracts",
+    area: "Contracts library · Solidity",
+    date: "2026",
+    summary:
+      "Fixed `GovernorPreventLateQuorum` so it can be deployed before the voting period is set: the applied extension is now capped in `_tallyUpdated`, so the late-quorum bound holds in any construction order.",
+    focus: ["Governance safety", "Construction order"],
+    prs: [
+      {
+        label: "#6888",
+        href: "https://github.com/OpenZeppelin/openzeppelin-contracts/pull/6888",
+      },
+    ],
+  },
   {
     org: "Foundry",
     repo: "foundry-rs/foundry",

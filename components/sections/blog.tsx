@@ -3,6 +3,7 @@ import Link from "next/link";
 import { posts } from "@/content/blog";
 import { Container, SectionHeading } from "@/components/ui";
 import { Reveal } from "@/components/motion/reveal";
+import { ParticlePlate } from "@/components/particles/particle-plate";
 import { PostList } from "@/components/blog/post-list";
 
 export function Blog() {
@@ -17,6 +18,7 @@ export function Blog() {
             title="From the blog"
             description="Notes on Rust, DeFi, and building at the systems layer."
             layout="split"
+            art={<ParticlePlate shape="pilcrow" plate="06" caption="field notes, long form" />}
           />
         </Reveal>
 

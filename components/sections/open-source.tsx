@@ -3,6 +3,7 @@ import { GitMerge, GitPullRequest } from "lucide-react";
 import { additionalContributions, contributions } from "@/content/open-source";
 import { Badge, Container, SectionHeading } from "@/components/ui";
 import { Reveal } from "@/components/motion/reveal";
+import { ParticlePlate } from "@/components/particles/particle-plate";
 
 /** Render `code` spans inside content strings in mono, matching the resume. */
 function withInlineCode(text: string) {
@@ -39,6 +40,7 @@ export function OpenSource() {
             title="Contributions upstream"
             description="Security-minded fixes and features across Ethereum tooling, DeFi cores, blockchain frameworks, and protocol infrastructure: hardening the systems other builders depend on."
             layout="split"
+            art={<ParticlePlate shape="merge" plate="02" caption="branch, fix, merge upstream" />}
           />
         </Reveal>
 

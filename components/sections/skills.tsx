@@ -1,6 +1,7 @@
 import { skills } from "@/content/skills";
 import { Badge, Container, SectionHeading } from "@/components/ui";
 import { Reveal } from "@/components/motion/reveal";
+import { ParticlePlate } from "@/components/particles/particle-plate";
 
 export function Skills() {
   return (
@@ -14,6 +15,7 @@ export function Skills() {
             title="Skills & technologies"
             description="What I reach for, grouped the way my résumé groups it. New stacks get picked up as the work demands."
             layout="split"
+            art={<ParticlePlate shape="terminal" plate="04" caption="the toolbox" />}
           />
         </Reveal>
 
