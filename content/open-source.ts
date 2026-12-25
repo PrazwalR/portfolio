@@ -99,20 +99,6 @@ export const contributions: Contribution[] = [
       { label: "#20056", href: "https://github.com/aptos-labs/aptos-core/pull/20056", merged: true },
     ],
   },
-  {
-    org: "Circle",
-    repo: "circlefin/arc-node · evm-cctp-contracts",
-    area: "Node robustness & CCTP",
-    date: "2026",
-    summary:
-      "Hardened node robustness against streaming-overflow DoS, spammer panics, and metrics drift; added ITokenMessenger interfaces and minFee fuzz invariants to the Cross-Chain Transfer Protocol contracts.",
-    focus: ["DoS hardening", "Fuzz invariants"],
-    prs: [
-      { label: "arc-node #161", href: "https://github.com/circlefin/arc-node/pull/161", merged: true },
-      { label: "cctp #108", href: "https://github.com/circlefin/evm-cctp-contracts/pull/108", merged: true },
-      { label: "cctp #109", href: "https://github.com/circlefin/evm-cctp-contracts/pull/109", merged: true },
-    ],
-  },
 ];
 
 /** Orgs with further merged/open contributions, listed as a compact strip. */
