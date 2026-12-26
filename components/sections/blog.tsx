@@ -18,7 +18,7 @@ export function Blog() {
             title="From the blog"
             description="Notes on Rust, DeFi, and building at the systems layer."
             layout="split"
-            art={<ParticlePlate shape="pilcrow" plate="06" caption="field notes, long form" />}
+            art={<ParticlePlate shape="pilcrow" />}
           />
         </Reveal>
 

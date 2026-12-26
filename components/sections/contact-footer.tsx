@@ -34,7 +34,7 @@ export function ContactFooter() {
             </p>
           </Reveal>
           <Reveal delay={0.05}>
-            <ParticlePlate shape="plane" plate="07" caption="lands in my inbox" />
+            <ParticlePlate shape="plane" />
           </Reveal>
         </div>
 

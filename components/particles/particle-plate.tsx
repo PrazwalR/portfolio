@@ -149,15 +149,10 @@ function resolveSerif() {
 
 export function ParticlePlate({
   shape,
-  plate,
-  caption,
   className,
   plateClassName,
 }: {
   shape: ShapeName;
-  /** plate number shown in the caption, e.g. "01" */
-  plate: string;
-  caption: string;
   className?: string;
   /** sizes the plate box (height), e.g. "h-40 lg:h-56" */
   plateClassName?: string;
@@ -476,20 +471,13 @@ export function ParticlePlate({
   }, [shape]);
 
   return (
-    <div aria-hidden className={cn("flex flex-col gap-3", className)}>
+    <div aria-hidden className={className}>
       <div ref={boxRef} className={cn("relative h-40 lg:h-56", plateClassName)}>
         <CornerMarks />
         {/* sized by the wrapper: an auto-width canvas would keep its 300×150 default */}
         <div className="pointer-events-none absolute" style={{ inset: -BLEED }}>
           <canvas ref={canvasRef} className="block size-full" />
         </div>
-      </div>
-      <div className="flex items-baseline justify-between gap-4 border-t border-border pt-3 font-mono text-[11px] leading-relaxed text-ink-3">
-        <span>
-          <span className="text-foreground">Plate {plate}</span> · {caption}
-        </span>
-        <span className="shrink-0 max-sm:hidden [@media(hover:none)]:hidden">move to perturb ⌖</span>
-        <span className="hidden shrink-0 sm:[@media(hover:none)]:inline">tap to perturb ⌖</span>
       </div>
     </div>
   );

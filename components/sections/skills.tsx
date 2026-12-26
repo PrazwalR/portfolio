@@ -15,7 +15,7 @@ export function Skills() {
             title="Skills & technologies"
             description="What I reach for, grouped the way my résumé groups it. New stacks get picked up as the work demands."
             layout="split"
-            art={<ParticlePlate shape="terminal" plate="04" caption="the toolbox" />}
+            art={<ParticlePlate shape="terminal" />}
           />
         </Reveal>
 

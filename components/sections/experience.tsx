@@ -21,7 +21,7 @@ export function Experience() {
             title="Hackathons, speaking & community"
             description="Wins, builds, and stage time from the Web3 trenches."
             layout="split"
-            art={<ParticlePlate shape="trophy" plate="03" caption="5× hackathon winner" />}
+            art={<ParticlePlate shape="trophy" />}
           />
         </Reveal>
 

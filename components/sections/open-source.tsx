@@ -40,7 +40,7 @@ export function OpenSource() {
             title="Contributions upstream"
             description="Security-minded fixes and features across Ethereum tooling, DeFi cores, blockchain frameworks, and protocol infrastructure: hardening the systems other builders depend on."
             layout="split"
-            art={<ParticlePlate shape="merge" plate="02" caption="branch, fix, merge upstream" />}
+            art={<ParticlePlate shape="merge" />}
           />
         </Reveal>
 
