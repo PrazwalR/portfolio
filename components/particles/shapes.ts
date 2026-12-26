@@ -5,14 +5,14 @@
  * on every filled grid cell, so a shape is just a drawing.
  *
  * Roles follow the Field Notes rules: `accent` is the system, `ink` its
- * structure, `faint` the scaffolding (axes, rails). Amber is never drawn
- * here: particles turn amber only while the pointer (the adversary) is
+ * structure, `faint` the scaffolding (rails, faces). The hot colour is never drawn
+ * here: particles take it only while the pointer (the adversary) is
  * pushing them off their place.
  */
 
 export type Role = "ink" | "faint" | "accent";
 
-export type ShapeName = "amm" | "merge" | "trophy" | "terminal" | "pilcrow" | "plane";
+export type ShapeName = "stack" | "merge" | "trophy" | "terminal" | "pilcrow" | "plane";
 
 export interface DrawContext {
   ctx: CanvasRenderingContext2D;
@@ -52,62 +52,75 @@ function icon(ctx: CanvasRenderingContext2D, paths: string[], x: number, y: numb
 }
 
 /* ------------------------------------------------------------------ */
-/* 01 · Work: the constant-product curve every AMM project here bends  */
+/* 01 · Work: the stack the projects span, protocol up to agents        */
 /* ------------------------------------------------------------------ */
 
-const AMM = { x0: 34, y0: 162, x1: 302, y1: 14, k: 0.1 };
-const ammPoint = (u: number) => {
-  // u in [0.1, 1]: x·y = k in unit space, mapped into the plot box
-  const v = AMM.k / u;
-  return [AMM.x0 + u * (AMM.x1 - AMM.x0), AMM.y0 - v * (AMM.y0 - AMM.y1)] as const;
-};
+/**
+ * A layered stack: the top layer (agents) is a full isometric face, and the
+ * three below it (infra, SDK, protocol) show their front edges, as in a
+ * layers icon. The top face carries a small lattice of nodes.
+ */
+const STACK = { cx: 160, hw: 112, hd: 46, top: 48, gap: 29 };
 
-const amm: Shape = {
+function topFace(ctx: CanvasRenderingContext2D, inset = 0) {
+  const { cx, hw, hd, top } = STACK;
+  const w = hw - inset * 2.2;
+  const d = hd - inset;
+  ctx.beginPath();
+  ctx.moveTo(cx, top - d);
+  ctx.lineTo(cx + w, top);
+  ctx.lineTo(cx, top + d);
+  ctx.lineTo(cx - w, top);
+  ctx.closePath();
+}
+
+const stack: Shape = {
   layers: [
-    {
-      role: "ink",
-      draw: ({ ctx }) => {
-        // the pool's current price, a point on the curve
-        const [px, py] = ammPoint(0.32);
-        ctx.beginPath();
-        ctx.arc(px, py, 10, 0, Math.PI * 2);
-        ctx.fill();
-      },
-    },
     {
       role: "accent",
       draw: ({ ctx }) => {
+        topFace(ctx);
+        stroke(ctx, 5.5);
+      },
+    },
+    {
+      role: "ink",
+      draw: ({ ctx }) => {
+        const { cx, hw, hd, top, gap } = STACK;
         ctx.beginPath();
-        for (let u = 0.1; u <= 1.0001; u += 0.01) {
-          const [x, y] = ammPoint(u);
-          if (u === 0.1) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
+        for (let i = 1; i <= 3; i++) {
+          const y = top + i * gap;
+          ctx.moveTo(cx - hw, y);
+          ctx.lineTo(cx, y + hd);
+          ctx.lineTo(cx + hw, y);
         }
-        stroke(ctx, 7);
+        stroke(ctx, 4.5);
+        // nodes on the top face, on an isometric grid
+        const { cx: x0 } = STACK;
+        for (const [u, v] of [
+          [0, -1],
+          [-1, 0],
+          [1, 0],
+          [0, 1],
+          [0, 0],
+        ]) {
+          ctx.beginPath();
+          ctx.arc(x0 + u * 44, top + v * 20, u === 0 && v === 0 ? 8 : 5.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
       },
     },
     {
       role: "faint",
       draw: ({ ctx }) => {
-        // axes, with ticks along x
+        // links between the nodes
+        const { cx, top } = STACK;
         ctx.beginPath();
-        ctx.moveTo(AMM.x0, 8);
-        ctx.lineTo(AMM.x0, AMM.y0);
-        ctx.lineTo(312, AMM.y0);
-        for (let x = AMM.x0 + 30; x < 312; x += 30) {
-          ctx.moveTo(x, AMM.y0);
-          ctx.lineTo(x, AMM.y0 + 6);
-        }
-        stroke(ctx, 3);
-        // the price at the pool point, read off both axes
-        const [px, py] = ammPoint(0.32);
-        ctx.beginPath();
-        ctx.setLineDash([2, 7]);
-        ctx.moveTo(AMM.x0, py);
-        ctx.lineTo(px, py);
-        ctx.lineTo(px, AMM.y0);
-        stroke(ctx, 3);
-        ctx.setLineDash([]);
+        ctx.moveTo(cx - 44, top);
+        ctx.lineTo(cx + 44, top);
+        ctx.moveTo(cx, top - 20);
+        ctx.lineTo(cx, top + 20);
+        stroke(ctx, 2.5);
       },
     },
   ],
@@ -319,7 +332,7 @@ const plane: Shape = {
 };
 
 export const shapes: Record<ShapeName, Shape> = {
-  amm,
+  stack,
   merge,
   trophy,
   terminal,

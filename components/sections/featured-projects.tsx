@@ -113,7 +113,7 @@ export async function FeaturedProjects() {
             title="Projects I've shipped"
             description="Production tooling and protocols across DeFi, infrastructure, and developer experience."
             layout="split"
-            art={<ParticlePlate shape="amm" plate="01" caption="constant product, x · y = k" />}
+            art={<ParticlePlate shape="stack" plate="01" caption="one stack, four layers" />}
           />
         </Reveal>
 

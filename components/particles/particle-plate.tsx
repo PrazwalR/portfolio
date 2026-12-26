@@ -11,13 +11,13 @@ import { DESIGN_H, DESIGN_W, shapes, type Role, type ShapeName } from "./shapes"
  *
  * The first time the plate scrolls into view, its particles fly in from a
  * scatter and settle on the shape, left to right. After that the pointer
- * pushes them off their places: a displaced particle turns amber (the
- * adversary) and springs back to its role colour once it is home. A click or
- * tap scatters the whole neighbourhood and lets it reassemble.
+ * pushes them off their places: a displaced particle takes the hot colour
+ * (the adversary) and springs back to its role colour once it is home. A
+ * click or tap scatters the whole neighbourhood and lets it reassemble.
  *
  * The loop runs only while the plate is on screen. Reduced motion gets the
  * finished shape as one still frame, with no pointer response. Colours come
- * from the theme tokens and follow the light/night toggle.
+ * from the --fx-* theme tokens and follow the light/night toggle.
  */
 
 /** grid spacing of the sampled particles, CSS px */
@@ -37,11 +37,25 @@ const DAMPING = 0.84;
 /** displacement (px) past which a settled particle reads as disturbed */
 const DISTURBED = 4.5;
 
+/**
+ * Colour slots: 0 ink, 1 faint, 2..5 the accent gradient (--fx-1 into --fx-2,
+ * left to right across the plate), 6 the disturbed colour (--fx-hot). The
+ * --fx-* tokens are set per theme in globals.css.
+ */
 const ROLE_INDEX: Record<Role, number> = { ink: 0, faint: 1, accent: 2 };
-const ADVERSARY = 3;
-const COLOR_VARS = ["--ink-soft", "--ink-3", "--accent", "--adversary"];
-const BASE_ALPHA = [0.82, 0.6, 0.95, 0.95];
-const SIZE = [1.7, 1.45, 1.9, 1.9];
+const GRADIENT_STEPS = 4;
+const ADVERSARY = 2 + GRADIENT_STEPS;
+const SLOTS = ADVERSARY + 1;
+const BASE_ALPHA = [0.82, 0.6, ...Array(GRADIENT_STEPS).fill(0.95), 0.95];
+const SIZE = [1.7, 1.45, ...Array(GRADIENT_STEPS).fill(1.9), 1.9];
+
+type Hsl = [number, number, number];
+const parseHsl = (v: string, fallback: Hsl): Hsl => {
+  const parts = v.trim().split(/[\s,%]+/).filter(Boolean).map(Number);
+  return parts.length >= 3 && parts.every(Number.isFinite) ? [parts[0], parts[1], parts[2]] : fallback;
+};
+const mixHsl = (a: Hsl, b: Hsl, t: number) =>
+  `${(a[0] + (b[0] - a[0]) * t).toFixed(1)} ${(a[1] + (b[1] - a[1]) * t).toFixed(1)}% ${(a[2] + (b[2] - a[2]) * t).toFixed(1)}%`;
 const ALPHA_LEVELS = 6;
 
 interface Particles {
@@ -179,12 +193,20 @@ export function ParticlePlate({
     let palette: string[][] = [];
     const readColors = () => {
       const css = getComputedStyle(document.documentElement);
-      palette = COLOR_VARS.map((v, c) => {
-        const hsl = css.getPropertyValue(v).trim() || "0 0% 50%";
-        return Array.from({ length: ALPHA_LEVELS + 1 }, (_, level) =>
+      const read = (name: string) => css.getPropertyValue(name).trim() || "0 0% 50%";
+      const from = parseHsl(read("--fx-1"), [199, 89, 58]);
+      const to = parseHsl(read("--fx-2"), [193, 92, 67]);
+      const slots = [
+        read("--fx-ink"),
+        read("--fx-faint"),
+        ...Array.from({ length: GRADIENT_STEPS }, (_, k) => mixHsl(from, to, k / (GRADIENT_STEPS - 1))),
+        read("--fx-hot"),
+      ];
+      palette = slots.map((hsl, c) =>
+        Array.from({ length: ALPHA_LEVELS + 1 }, (_, level) =>
           `hsl(${hsl} / ${((BASE_ALPHA[c] * level) / ALPHA_LEVELS).toFixed(3)})`
-        );
-      });
+        )
+      );
     };
     readColors();
 
@@ -204,7 +226,11 @@ export function ParticlePlate({
         const pt = pts[i];
         next.hx[i] = pt.x + (Math.random() - 0.5) * 1.2;
         next.hy[i] = pt.y + (Math.random() - 0.5) * 1.2;
-        next.role[i] = pt.role;
+        // accent particles take a gradient step from where they sit, left to right
+        next.role[i] =
+          pt.role === ROLE_INDEX.accent
+            ? 2 + Math.min(GRADIENT_STEPS - 1, Math.floor((pt.x / w) * GRADIENT_STEPS))
+            : pt.role;
         next.phase[i] = Math.random() * Math.PI * 2;
         if (i < p.n && assembled) {
           // keep particles where they are and let them flow to the new layout
@@ -239,7 +265,7 @@ export function ParticlePlate({
     };
 
     /* ---------------- frame ---------------- */
-    const buckets = Array.from({ length: 4 * (ALPHA_LEVELS + 1) }, () => [] as number[]);
+    const buckets = Array.from({ length: SLOTS * (ALPHA_LEVELS + 1) }, () => [] as number[]);
 
     const draw = (now: number) => {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

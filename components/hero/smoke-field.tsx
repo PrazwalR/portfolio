@@ -4,10 +4,10 @@ import { useEffect, useRef } from "react";
 
 /**
  * Hero smoke field — raw WebGL (no three.js). A domain-warped fbm value-noise
- * cloud animated on the GPU, tinted with the theme accent (--accent). Night
- * draws it at full strength so it reads as luminous smoke; day draws it
- * fainter so it reads as a light ink wash on paper. It follows the theme
- * toggle without remounting.
+ * cloud animated on the GPU, tinted from --fx-1 into --fx-2 in the hottest
+ * filaments. Night is blue into cyan at full strength, luminous on black; day
+ * is azure into violet at --fx-smoke strength, a clean wash on white paper.
+ * It follows the theme toggle without remounting.
  *
  * Cursor adds a soft glow that the smoke leans toward, and a pointer-down
  * fires an expanding shockwave ring.
@@ -19,27 +19,27 @@ import { useEffect, useRef } from "react";
 
 const MAX_BURSTS = 6;
 
-/** Day mode draws the smoke at this fraction of night's opacity. */
-const DAY_STRENGTH = 0.5;
-
-/** The current theme's accent ("199 89% 58%") as 0..1 rgb, plus its strength. */
-function readTheme() {
-  const root = document.documentElement;
-  const [h = 199, s = 89, l = 58] = getComputedStyle(root)
-    .getPropertyValue("--accent")
-    .trim()
-    .split(/[\s,%]+/)
-    .filter(Boolean)
-    .map(Number);
+/** "199 89% 58%" → 0..1 rgb */
+function hslToRgb(triplet: string, fallback: [number, number, number]) {
+  const [h, s, l] = triplet.split(/[\s,%]+/).filter(Boolean).map(Number);
+  if ([h, s, l].some((v) => Number.isNaN(v) || v === undefined)) return fallback;
   const sat = s / 100;
   const lum = l / 100;
   const k = (n: number) => (n + h / 30) % 12;
   const a = sat * Math.min(lum, 1 - lum);
   const f = (n: number) =>
     lum - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+  return [f(0), f(8), f(4)] as [number, number, number];
+}
+
+/** The theme's effect colours (--fx-1 → --fx-2) and smoke strength. */
+function readTheme() {
+  const css = getComputedStyle(document.documentElement);
+  const strength = parseFloat(css.getPropertyValue("--fx-smoke"));
   return {
-    rgb: [f(0), f(8), f(4)] as const,
-    strength: root.classList.contains("light") ? DAY_STRENGTH : 1,
+    base: hslToRgb(css.getPropertyValue("--fx-1").trim(), [0.21, 0.72, 0.95]),
+    hot: hslToRgb(css.getPropertyValue("--fx-2").trim(), [0.35, 0.86, 0.98]),
+    strength: Number.isFinite(strength) ? strength : 1,
   };
 }
 
@@ -53,7 +53,8 @@ precision highp float;
 
 uniform vec2  uRes;
 uniform float uTime;
-uniform vec3  uAcc;      // accent rgb, 0..1
+uniform vec3  uAcc;      // base colour (--fx-1), 0..1 rgb
+uniform vec3  uHot;      // hottest filaments (--fx-2)
 uniform float uStrength; // overall opacity: 1 at night, lower by day
 uniform vec2  uMouse;    // px, y-down (canvas space); -9999 when absent
 uniform vec3  uBursts[${MAX_BURSTS}]; // (x_px, y_px, ageSeconds)
@@ -132,10 +133,9 @@ void main() {
   float readGuard = smoothstep(0.0, 0.55, uv.x * uRes.y / uRes.x);
   float alpha = intensity * (0.62 + glow * 0.5 + ring * 0.5) * (0.55 + 0.45 * readGuard) * uStrength;
 
-  // cool palette: accent blue deepening to cyan in the hottest filaments
-  vec3 cyan = mix(uAcc, vec3(0.45, 0.95, 1.0), 0.6);
-  vec3 col = mix(uAcc * 0.85, cyan, smoothstep(0.2, 1.0, intensity));
-  col += (glow * 0.3 + ring * 0.4) * cyan;
+  // the base colour running into the hot one in the brightest filaments
+  vec3 col = mix(uAcc * 0.85, uHot, smoothstep(0.2, 1.0, intensity));
+  col += (glow * 0.3 + ring * 0.4) * uHot;
 
   gl_FragColor = vec4(col * alpha, alpha);
 }
@@ -197,14 +197,16 @@ export function SmokeField() {
     const uRes = gl.getUniformLocation(prog, "uRes");
     const uTime = gl.getUniformLocation(prog, "uTime");
     const uAcc = gl.getUniformLocation(prog, "uAcc");
+    const uHot = gl.getUniformLocation(prog, "uHot");
     const uStrength = gl.getUniformLocation(prog, "uStrength");
     const uMouse = gl.getUniformLocation(prog, "uMouse");
     const uBursts = gl.getUniformLocation(prog, "uBursts");
     const uBurstCount = gl.getUniformLocation(prog, "uBurstCount");
 
     const applyTheme = () => {
-      const { rgb, strength } = readTheme();
-      gl.uniform3f(uAcc, rgb[0], rgb[1], rgb[2]);
+      const { base, hot, strength } = readTheme();
+      gl.uniform3f(uAcc, base[0], base[1], base[2]);
+      gl.uniform3f(uHot, hot[0], hot[1], hot[2]);
       gl.uniform1f(uStrength, strength);
     };
     applyTheme();

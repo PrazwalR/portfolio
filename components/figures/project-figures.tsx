@@ -1,12 +1,13 @@
 /**
- * One figure per project (Fig. 1.1 – 4.1), drawn in the Field Notes grammar:
+ * One figure per project (Fig. 1.1 – 5.1), drawn in the Field Notes grammar:
  * signal blue is the system, amber is only what it has to survive. Every
  * colour is a theme token class, so the figures follow light and night mode.
  *
  * The numbers are taken from the repos: Assay's 100 bp / 1 bp pair is the
  * DynamicPricing integration test, SwapKit's adapters and concurrency come
  * from its quote engine, Apiforge's steps are real step names in pipeline
- * order, and LiqX's 1.3 is the agents' CRITICAL_HEALTH_FACTOR default. The
+ * order, agentctl's three checks and verdicts are its guard's evaluate path
+ * and AuditAnchor.sol, and LiqX's 1.3 is the agents' CRITICAL_HEALTH_FACTOR default. The
  * LiqX curve itself is illustrative and says so.
  */
 import type { ReactElement } from "react";
@@ -396,10 +397,103 @@ function LiqXFigure() {
   );
 }
 
+function AgentctlFigure() {
+  const checks = [
+    { y: 64, title: "policy", sub: "caps · allowlist" },
+    { y: 128, title: "behavioral", sub: "anomaly score" },
+    { y: 192, title: "intent", sub: "LLM reconciliation" },
+  ];
+  return (
+    <svg
+      viewBox="0 0 480 300"
+      role="img"
+      aria-label="An AI agent's x402 payment, which a prompt injection may have hijacked, passes three checks before any signature: spend policy, a behavioral anomaly score and an LLM intent check. They combine into one verdict, allow, escalate or block. Only an allowed payment reaches the wallet, and every verdict is written to the audit log and anchored on Base."
+      className={svgClass}
+    >
+      <text x="24" y="38" fontSize="12.5" className="fill-ink-soft font-mono">
+        guard.evaluate() · before signing
+      </text>
+
+      {/* the adversary: an injected instruction steering the agent */}
+      <rect
+        x="24"
+        y="58"
+        width="92"
+        height="24"
+        rx="2"
+        fill="none"
+        strokeDasharray="4 3"
+        className="stroke-adversary"
+      />
+      <text x="70" y="74" fontSize="10.5" letterSpacing="1.2" textAnchor="middle" className="fill-adversary font-mono">
+        INJECTION
+      </text>
+      <line
+        x1="70"
+        y1="84"
+        x2="70"
+        y2="120"
+        strokeWidth="1.6"
+        strokeDasharray="6 4"
+        className="threat-stroke stroke-adversary"
+      />
+      <path d="M70 128l-4.5-8h9z" className="fill-adversary" />
+
+      <Box x={24} y={128} w={92} h={44} title="AI agent" sub="x402 call" />
+
+      {/* fan out to the three checks */}
+      <path d="M116 150H132M132 86V214" fill="none" strokeWidth="1.6" className="stroke-accent" />
+      {checks.map((c) => (
+        <g key={c.title}>
+          <line x1="132" y1={c.y + 22} x2="142" y2={c.y + 22} strokeWidth="1.6" className="stroke-accent" />
+          <path d={`M148 ${c.y + 22}l-7-4v8z`} className="fill-accent" />
+          <Box x={148} y={c.y} w={136} h={44} title={c.title} sub={c.sub} />
+          <line x1="284" y1={c.y + 22} x2="296" y2={c.y + 22} strokeWidth="1.6" className="stroke-accent" />
+        </g>
+      ))}
+
+      {/* converge on one verdict */}
+      <path d="M296 86V214M296 150H302" fill="none" strokeWidth="1.6" className="stroke-accent" />
+      <path d="M308 150l-7-4v8z" className="fill-accent" />
+      <rect x="308" y="118" width="156" height="64" rx="2" strokeWidth="1.5" className="fill-background stroke-accent" />
+      <text x="386" y="147" fontSize="13" fontWeight="600" textAnchor="middle" className="fill-foreground font-sans">
+        verdict
+      </text>
+      {/* set a touch smaller than Box's sub line so the three verdicts fit */}
+      <text x="386" y="164" fontSize="9.5" textAnchor="middle" className="fill-muted-foreground font-mono">
+        allow · escalate · block
+      </text>
+
+      {/* only an allowed payment reaches the wallet */}
+      <line x1="386" y1="118" x2="386" y2="102" strokeWidth="1.6" className="stroke-accent" />
+      <path d="M386 94l-4.5 8h9z" className="fill-accent" />
+      <rect x="316" y="50" width="140" height="44" rx="2" className="fill-background stroke-rule" />
+      <text x="386" y="69" fontSize="11" textAnchor="middle" className="fill-ink-soft font-mono">
+        wallet signs
+      </text>
+      <text x="386" y="85" fontSize="10" textAnchor="middle" className="fill-ink-3 font-mono">
+        on allow only
+      </text>
+
+      {/* every verdict is recorded and anchored */}
+      <line x1="386" y1="182" x2="386" y2="220" strokeWidth="1.6" className="stroke-accent" />
+      <path d="M386 228l-4.5-8h9z" className="fill-accent" />
+      <rect x="316" y="228" width="140" height="46" rx="2" className="fill-background stroke-rule" />
+      <text x="386" y="247" fontSize="11" textAnchor="middle" className="fill-ink-soft font-mono">
+        hash-chained log
+      </text>
+      <text x="386" y="263" fontSize="10" textAnchor="middle" className="fill-ink-3 font-mono">
+        Merkle root on Base
+      </text>
+    </svg>
+  );
+}
+
 const figures: Record<Project["slug"], () => ReactElement> = {
   assay: AssayFigure,
   swapkit: SwapKitFigure,
   apiforge: ApiforgeFigure,
+  agentctl: AgentctlFigure,
   liqx: LiqXFigure,
 };
 

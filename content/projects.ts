@@ -10,7 +10,7 @@ export type Layer = "Protocol" | "SDK" | "Infra" | "Agents";
 
 export interface Project {
   /** anchor id (#project-<slug>) and figure key */
-  slug: "assay" | "swapkit" | "apiforge" | "liqx";
+  slug: "assay" | "swapkit" | "apiforge" | "agentctl" | "liqx";
   name: string;
   tagline: string;
   description: string;
@@ -103,6 +103,30 @@ export const projects: Project[] = [
     published: {
       label: "crates.io · apiforge",
       href: "https://crates.io/crates/apiforge",
+    },
+  },
+  {
+    slug: "agentctl",
+    name: "agentctl",
+    tagline: "Policy & audit layer for AI agent payments",
+    description:
+      "Sits between an AI agent and its wallet and decides, before anything is signed, whether an autonomous x402 payment should go through: deterministic spend policy, behavioural anomaly scoring (EWMA baselines and an Isolation Forest) and an LLM intent check return allow, escalate or block. Every verdict lands in a tamper-evident audit log, Merkle-batched and anchored on-chain. Live on Base Sepolia, where a real x402 payment settled and its trail verifies from a third party holding no key.",
+    stack: ["TypeScript", "Solidity", "Rust", "Python", "x402"],
+    href: "https://github.com/PrazwalR/agentct1",
+    year: "2026",
+    layer: "Agents",
+    kind: "Agent payment guard",
+    threat: {
+      name: "A hijacked agent overspends",
+      answer: "every payment checked before signing",
+    },
+    figure: {
+      caption: "Three checks between the agent and its wallet; every verdict is anchored.",
+      source: "packages/core/src/index.ts",
+    },
+    published: {
+      label: "Base Sepolia · AuditAnchor",
+      href: "https://sepolia.basescan.org/address/0xbf41b6eb9349999c6687a360dc26c9227f962047",
     },
   },
   {

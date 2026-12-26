@@ -26,8 +26,8 @@ export function SpeakerPortrait({ className = "" }: { className?: string }) {
     >
       {/* enlarge via inner wrapper so it doesn't fight framer's transform */}
       <div className="relative mx-auto aspect-[1.45] w-full max-w-xl scale-[1.18] origin-bottom sm:scale-125 lg:max-w-2xl lg:max-w-none lg:scale-[1.06] lg:origin-bottom-left lg:translate-x-0">
-        {/* accent haze pooled behind the subject, separates them from the smoke */}
-        <div className="pointer-events-none absolute inset-x-8 bottom-6 top-10 -z-10 rounded-[40%] bg-accent/15 blur-3xl" />
+        {/* effect-colour haze pooled behind the subject, separates them from the smoke */}
+        <div className="pointer-events-none absolute inset-x-8 bottom-6 top-10 -z-10 rounded-[40%] bg-[hsl(var(--fx-1)/0.15)] blur-3xl" />
         <Image
           src="/prazwal-speaker-cutout.png"
           alt="Prazwal Ratti speaking at a Web3 workshop at VIT Chennai"

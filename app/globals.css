@@ -58,6 +58,15 @@
   /* status dot ("open to roles") */
   --live: 160 64% 52%;
 
+  /* Effects (hero smoke, particle plates). Kept apart from the UI accent so
+     each theme can tune them: night glows blue into cyan on near-black */
+  --fx-1: 199 89% 58%;
+  --fx-2: 193 92% 67%;
+  --fx-ink: 215 18% 80%;
+  --fx-faint: 216 12% 55%;
+  --fx-hot: 33 87% 62%;
+  --fx-smoke: 1;
+
   /* shadcn aliases mapped onto the system above */
   --primary: 199 89% 58%;
   --primary-foreground: 222 47% 6%;
@@ -111,6 +120,15 @@
   --adversary-foreground: 0 0% 100%;
 
   --live: 160 84% 32%;
+
+  /* day: a clear azure running into violet, which tints white paper
+     cleanly where the deep UI blue turned grey */
+  --fx-1: 204 92% 52%;
+  --fx-2: 256 82% 66%;
+  --fx-ink: 224 30% 34%;
+  --fx-faint: 218 22% 70%;
+  --fx-hot: 22 94% 52%;
+  --fx-smoke: 0.9;
 
   --primary: 200 90% 33%;
   --primary-foreground: 0 0% 100%;

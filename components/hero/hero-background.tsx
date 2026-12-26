@@ -34,7 +34,7 @@ export function HeroBackground() {
   return (
     <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
       <div className="absolute inset-0 bg-grid" />
-      <div className="absolute left-1/2 top-[-10%] h-[42rem] w-[60rem] -translate-x-1/2 rounded-full bg-accent/10 blur-[130px]" />
+      <div className="absolute left-1/2 top-[-10%] h-[42rem] w-[60rem] -translate-x-1/2 rounded-full bg-[hsl(var(--fx-1)/0.1)] blur-[130px]" />
       {mount ? <SmokeField /> : null}
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent" />
     </div>
