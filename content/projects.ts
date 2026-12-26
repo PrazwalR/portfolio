@@ -4,13 +4,13 @@
  * Each project also carries what the Field Notes figures need: its layer of
  * the stack, the adversarial input it is built to survive (Fig. 0, the hero
  * threat model), and its own figure's caption and source. Numbers here are
- * checked against the project repos; the LiqX figure is marked illustrative.
+ * checked against the project repos.
  */
 export type Layer = "Protocol" | "SDK" | "Infra" | "Agents";
 
 export interface Project {
   /** anchor id (#project-<slug>) and figure key */
-  slug: "assay" | "swapkit" | "apiforge" | "agentctl" | "liqx";
+  slug: "assay" | "swapkit" | "apiforge" | "agentctl";
   name: string;
   tagline: string;
   description: string;
@@ -127,27 +127,6 @@ export const projects: Project[] = [
     published: {
       label: "Base Sepolia · AuditAnchor",
       href: "https://sepolia.basescan.org/address/0xbf41b6eb9349999c6687a360dc26c9227f962047",
-    },
-  },
-  {
-    slug: "liqx",
-    name: "LiqX",
-    tagline: "Cross-chain anti-liquidation system",
-    description:
-      "Autonomous AI agents monitor positions across Ethereum & Solana, prevent liquidations, and rebalance securely. Integrated a MeTTa-powered agent layer for decision-making across 95+ lending protocols.",
-    stack: ["TypeScript", "Solidity", "AI Agents", "Cross-chain"],
-    href: "https://github.com/PrazwalR/LiqX",
-    year: "2025",
-    layer: "Agents",
-    kind: "Cross-chain agents",
-    threat: {
-      name: "Liquidation",
-      answer: "positions rebalanced before it lands",
-    },
-    figure: {
-      caption: "Illustrative: act before the threshold, not after it.",
-      source: "agents/position_monitor.py",
-      illustrative: true,
     },
   },
 ];

@@ -1,6 +1,5 @@
 /**
- * Open-source contributions — the top entries mirroring the resume, plus an
- * "additional contributions" org list. Each entry links to its PR(s);
+ * Open-source contributions, mirroring the resume. Each entry links to its PR(s);
  * PRs marked `merged` have landed upstream. Some were closed on GitHub and
  * merged later by the maintainers; Oasis links #2483, where the maintainer
  * merged the commit from the closed #2479. OpenZeppelin #6888 is still in
@@ -87,30 +86,4 @@ export const contributions: Contribution[] = [
       },
     ],
   },
-  {
-    org: "Aptos",
-    repo: "aptos-labs/aptos-core",
-    area: "Move VM · Rust",
-    date: "2026",
-    summary:
-      "Validated Move `Identifier` during deserialization for safer module loading — malformed identifiers are rejected before they reach the VM.",
-    focus: ["Deserialization safety", "VM security"],
-    prs: [
-      { label: "#20056", href: "https://github.com/aptos-labs/aptos-core/pull/20056", merged: true },
-    ],
-  },
-];
-
-/** Orgs with further merged/open contributions, listed as a compact strip. */
-export const additionalContributions: string[] = [
-  "Optimism",
-  "Compound",
-  "Hyperliquid",
-  "rust-lang/rust",
-  "Uniswap v4",
-  "Noir",
-  "Cosmos",
-  "Fetch.ai",
-  "Stellar",
-  "Keplr",
 ];

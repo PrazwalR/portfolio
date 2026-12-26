@@ -129,8 +129,7 @@ export default async function OpenGraphImage() {
                 style={{
                   display: "flex",
                   alignItems: "center",
-                  // five rows have to fit the 630px card
-                  height: 72,
+                  height: 86,
                   borderTop: i === 0 ? "none" : `1px dashed ${c.rule}`,
                 }}
               >
@@ -140,23 +139,23 @@ export default async function OpenGraphImage() {
                     flexDirection: "column",
                     justifyContent: "center",
                     width: 168,
-                    height: 50,
+                    height: 58,
                     padding: "0 14px",
                     border: `1.5px solid ${c.signal}`,
                     backgroundColor: c.ground,
                   }}
                 >
-                  <div style={{ fontFamily: "Serif", fontSize: 23, lineHeight: 1 }}>{p.name}</div>
+                  <div style={{ fontFamily: "Serif", fontSize: 26, lineHeight: 1 }}>{p.name}</div>
                   <div style={{ fontFamily: "Mono", fontSize: 9.5, letterSpacing: 0.8, color: c.quiet, marginTop: 4 }}>
                     {p.kind.toUpperCase()}
                   </div>
                 </div>
-                <div style={{ width: 3, height: 56, backgroundColor: c.signal, marginLeft: 16 }} />
+                <div style={{ width: 3, height: 66, backgroundColor: c.signal, marginLeft: 16 }} />
                 <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", flex: 1, marginLeft: 6 }}>
                   <div style={{ fontFamily: "Mono", fontSize: 11, letterSpacing: 0.8, color: c.amber }}>
                     {p.threat.name.toUpperCase()}
                   </div>
-                  <svg width="300" height="12" viewBox="0 0 300 12" style={{ marginTop: 4, marginBottom: 4 }}>
+                  <svg width="300" height="12" viewBox="0 0 300 12" style={{ marginTop: 6, marginBottom: 6 }}>
                     <line x1="12" y1="6" x2="300" y2="6" stroke={c.amber} strokeWidth="1.5" strokeDasharray="6 4" />
                     <path d="M0 6L11 1V11Z" fill={c.amber} />
                   </svg>

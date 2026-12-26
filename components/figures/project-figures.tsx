@@ -1,14 +1,13 @@
 /**
- * One figure per project (Fig. 1.1 – 5.1), drawn in the Field Notes grammar:
+ * One figure per project (Fig. 1.1 – 4.1), drawn in the Field Notes grammar:
  * signal blue is the system, amber is only what it has to survive. Every
  * colour is a theme token class, so the figures follow light and night mode.
  *
  * The numbers are taken from the repos: Assay's 100 bp / 1 bp pair is the
  * DynamicPricing integration test, SwapKit's adapters and concurrency come
  * from its quote engine, Apiforge's steps are real step names in pipeline
- * order, agentctl's three checks and verdicts are its guard's evaluate path
- * and AuditAnchor.sol, and LiqX's 1.3 is the agents' CRITICAL_HEALTH_FACTOR default. The
- * LiqX curve itself is illustrative and says so.
+ * order, and agentctl's three checks and verdicts are its guard's evaluate
+ * path and AuditAnchor.sol.
  */
 import type { ReactElement } from "react";
 
@@ -327,76 +326,6 @@ function ApiforgeFigure() {
   );
 }
 
-function LiqXFigure() {
-  // HF 2.0 → y 72, HF 1.0 → y 232 (160px per unit)
-  return (
-    <svg
-      viewBox="0 0 480 300"
-      role="img"
-      aria-label="Illustrative chart, not measured data. A position's health factor falls toward 1.0, the liquidation threshold. At 1.3 the agent rebalances and the health factor jumps back up; a dashed amber path shows the unattended position crossing the threshold."
-      className={svgClass}
-    >
-      <text x="24" y="30" fontSize="10" letterSpacing="1.2" className="fill-ink-3 font-mono">
-        ILLUSTRATIVE · NOT MEASURED DATA
-      </text>
-      <text x="456" y="30" fontSize="10" letterSpacing="1.2" textAnchor="end" className="fill-ink-3 font-mono">
-        ETHEREUM · SOLANA
-      </text>
-
-      <path d="M48 52V256H456" fill="none" strokeWidth="1.2" className="stroke-ink-3" />
-      <text x="58" y="62" fontSize="10" letterSpacing="1.2" className="fill-ink-3 font-mono">
-        HEALTH FACTOR
-      </text>
-      <g fontSize="10" textAnchor="end" className="fill-ink-3 font-mono">
-        <text x="42" y="75.5">2.0</text>
-        <text x="42" y="187.5">1.3</text>
-        <text x="42" y="235.5">1.0</text>
-      </g>
-
-      {/* agent trigger and liquidation threshold */}
-      <line x1="48" y1="184" x2="456" y2="184" strokeDasharray="2 4" className="stroke-accent/60" />
-      <line x1="48" y1="232" x2="456" y2="232" strokeWidth="1.5" strokeDasharray="7 5" className="stroke-adversary" />
-      <text x="58" y="224" fontSize="10" letterSpacing="1.1" className="fill-adversary font-mono">
-        LIQUIDATION THRESHOLD
-      </text>
-      <line x1="300" y1="52" x2="300" y2="256" strokeDasharray="2 4" className="stroke-ink-3" />
-
-      {/* unattended: the same position, crossing the threshold */}
-      <path
-        d="M300 184C328 198 350 222 372 252"
-        fill="none"
-        strokeWidth="2"
-        strokeDasharray="5 5"
-        className="threat-stroke stroke-adversary"
-      />
-      <text x="380" y="252" fontSize="11" className="fill-adversary font-mono">
-        unattended
-      </text>
-
-      {/* attended: the agent acts at 1.3 and lifts it back up */}
-      <path
-        d="M48 88C150 92 240 140 300 184L300 108C360 110 420 112 456 116"
-        fill="none"
-        strokeWidth="2.5"
-        strokeLinejoin="round"
-        pathLength={1}
-        className="draw-in stroke-accent"
-      />
-      <circle cx="300" cy="184" r="4.5" strokeWidth="2" className="fill-card stroke-accent" />
-      <text x="310" y="98" fontSize="11.5" className="fill-accent font-mono">
-        agent rebalances
-      </text>
-      <text x="200" y="176" fontSize="10.5" textAnchor="end" className="draw-fade fill-accent font-mono">
-        acts below 1.3
-      </text>
-
-      <text x="456" y="276" fontSize="10.5" textAnchor="end" className="fill-ink-3 font-mono">
-        time →
-      </text>
-    </svg>
-  );
-}
-
 function AgentctlFigure() {
   const checks = [
     { y: 64, title: "policy", sub: "caps · allowlist" },
@@ -494,7 +423,6 @@ const figures: Record<Project["slug"], () => ReactElement> = {
   swapkit: SwapKitFigure,
   apiforge: ApiforgeFigure,
   agentctl: AgentctlFigure,
-  liqx: LiqXFigure,
 };
 
 export function ProjectFigure({

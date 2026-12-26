@@ -1,6 +1,6 @@
 import { GitMerge, GitPullRequest } from "lucide-react";
 
-import { additionalContributions, contributions } from "@/content/open-source";
+import { contributions } from "@/content/open-source";
 import { Badge, Container, SectionHeading } from "@/components/ui";
 import { Reveal } from "@/components/motion/reveal";
 import { ParticlePlate } from "@/components/particles/particle-plate";
@@ -103,18 +103,6 @@ export function OpenSource() {
                 </div>
             </Reveal>
           ))}
-
-          <Reveal as="li" className={rowGrid}>
-              <div className="font-mono text-xs text-accent">C.+</div>
-              <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground lg:pt-1">
-                Also contributed to
-              </h3>
-              <p className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-[13px] text-foreground">
-                {additionalContributions.map((org) => (
-                  <span key={org}>{org}</span>
-                ))}
-              </p>
-          </Reveal>
         </ol>
       </Container>
     </section>

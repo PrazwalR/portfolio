@@ -1,9 +1,9 @@
-import { additionalContributions, contributions } from "@/content/open-source";
+import { contributions } from "@/content/open-source";
 import { Container } from "@/components/ui";
 
 /**
- * Static strip under the hero listing every org from the Open Source section:
- * the featured orgs in ink, each linking to its PR, then the rest in quiet ink.
+ * Static strip under the hero listing every org from the Open Source section,
+ * each linking to its PR.
  * (Kept under its old file name; it no longer scrolls.)
  */
 export function UpstreamMarquee() {
@@ -31,11 +31,6 @@ export function UpstreamMarquee() {
           >
             {c.org}
           </a>
-        ))}
-        {additionalContributions.map((org) => (
-          <span key={org} className="text-muted-foreground">
-            {org}
-          </span>
         ))}
       </Container>
     </section>
