@@ -86,4 +86,20 @@ export const contributions: Contribution[] = [
       },
     ],
   },
+  {
+    org: "KEDA",
+    repo: "kedacore/keda",
+    area: "Kubernetes autoscaling · Go",
+    date: "2026",
+    summary:
+      "Made the Solr scaler fail on non-200 responses instead of decoding the error body as an empty queue, which scaled workloads to zero exactly when their backend was down; also guarded a `null` body that panicked the scaler.",
+    focus: ["Fail-safe errors", "Availability"],
+    prs: [
+      {
+        label: "#8037",
+        href: "https://github.com/kedacore/keda/pull/8037",
+        merged: true,
+      },
+    ],
+  },
 ];
