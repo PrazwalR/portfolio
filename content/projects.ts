@@ -26,6 +26,8 @@ export interface Project {
   figure: { caption: string; source: string; illustrative?: boolean };
   /** optional external badge, e.g. npm / crates.io */
   published?: { label: string; href: string };
+  /** optional second link: a related product on sale elsewhere */
+  product?: { label: string; href: string };
   /** registry package to read the live version (and downloads) from */
   registry?: { kind: "npm" | "crates"; name: string };
 }
@@ -108,10 +110,10 @@ export const projects: Project[] = [
   {
     slug: "agentctl",
     name: "agentctl",
-    tagline: "Policy & audit layer for AI agent payments",
+    tagline: "Safety & audit layer for AI agents that pay with x402",
     description:
-      "Sits between an AI agent and its wallet and decides, before anything is signed, whether an autonomous x402 payment should go through: deterministic spend policy, behavioural anomaly scoring (EWMA baselines and an Isolation Forest) and an LLM intent check return allow, escalate or block. Every verdict lands in a tamper-evident audit log, Merkle-batched and anchored on-chain. Live on Base Sepolia, where a real x402 payment settled and its trail verifies from a third party holding no key.",
-    stack: ["TypeScript", "Solidity", "Rust", "Python", "x402"],
+      "Sits between an AI agent and its wallet and checks each payment in three ways: spending rules, unusual behaviour, and whether the payment matches the agent's task. It then allows it, blocks it or asks a human. Limits hold across parallel payments, crashes and restarts, and every decision goes into a tamper-evident log anchored on the Base Sepolia test network. Built in TypeScript, Python, Rust and Solidity, with 489 automated tests. Its companion skill, Agent Spend Crash Test, is published on Agensi: it runs a developer's own payment code against loops, retries and restarts with pretend money, adds a hard spending limit, and tests again to show that it holds.",
+    stack: ["TypeScript", "Python", "Rust", "Solidity", "x402"],
     href: "https://github.com/PrazwalR/agentct1",
     year: "2026",
     layer: "Agents",
@@ -127,6 +129,10 @@ export const projects: Project[] = [
     published: {
       label: "Base Sepolia · AuditAnchor",
       href: "https://sepolia.basescan.org/address/0xbf41b6eb9349999c6687a360dc26c9227f962047",
+    },
+    product: {
+      label: "Agensi · Agent Spend Crash Test",
+      href: "https://www.agensi.io/skills/agent-spend-crash-test-find-and-stop-overspending",
     },
   },
 ];

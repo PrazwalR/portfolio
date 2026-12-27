@@ -328,15 +328,15 @@ function ApiforgeFigure() {
 
 function AgentctlFigure() {
   const checks = [
-    { y: 64, title: "policy", sub: "caps · allowlist" },
-    { y: 128, title: "behavioral", sub: "anomaly score" },
-    { y: 192, title: "intent", sub: "LLM reconciliation" },
+    { y: 64, title: "policy", sub: "spending rules" },
+    { y: 128, title: "behavior", sub: "unusual activity" },
+    { y: 192, title: "intent", sub: "matches the task" },
   ];
   return (
     <svg
       viewBox="0 0 480 300"
       role="img"
-      aria-label="An AI agent's x402 payment, which a prompt injection may have hijacked, passes three checks before any signature: spend policy, a behavioral anomaly score and an LLM intent check. They combine into one verdict, allow, escalate or block. Only an allowed payment reaches the wallet, and every verdict is written to the audit log and anchored on Base."
+      aria-label="An AI agent's x402 payment, which a prompt injection may have hijacked, passes three checks before any signature: spending rules, unusual behaviour, and whether it matches the agent's task. They combine into one verdict: allow, block or ask a human. Only an allowed payment reaches the wallet, and every verdict is written to the audit log and anchored on Base."
       className={svgClass}
     >
       <text x="24" y="38" fontSize="12.5" className="fill-ink-soft font-mono">
@@ -385,12 +385,15 @@ function AgentctlFigure() {
       <path d="M296 86V214M296 150H302" fill="none" strokeWidth="1.6" className="stroke-accent" />
       <path d="M308 150l-7-4v8z" className="fill-accent" />
       <rect x="308" y="118" width="156" height="64" rx="2" strokeWidth="1.5" className="fill-background stroke-accent" />
-      <text x="386" y="147" fontSize="13" fontWeight="600" textAnchor="middle" className="fill-foreground font-sans">
+      <text x="386" y="143" fontSize="13" fontWeight="600" textAnchor="middle" className="fill-foreground font-sans">
         verdict
       </text>
-      {/* set a touch smaller than Box's sub line so the three verdicts fit */}
-      <text x="386" y="164" fontSize="9.5" textAnchor="middle" className="fill-muted-foreground font-mono">
-        allow · escalate · block
+      {/* the three outcomes, over two lines so they fit the box */}
+      <text x="386" y="160" fontSize="10.5" textAnchor="middle" className="fill-muted-foreground font-mono">
+        allow · block
+      </text>
+      <text x="386" y="173" fontSize="10.5" textAnchor="middle" className="fill-muted-foreground font-mono">
+        or ask a human
       </text>
 
       {/* only an allowed payment reaches the wallet */}

@@ -85,6 +85,9 @@ function ProjectRow({
           {p.published ? (
             <ExternalLink href={p.published.href}>{p.published.label}</ExternalLink>
           ) : null}
+          {p.product ? (
+            <ExternalLink href={p.product.href}>{p.product.label}</ExternalLink>
+          ) : null}
         </div>
       </div>
 
